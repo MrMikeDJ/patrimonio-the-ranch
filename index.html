@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<title>Património The Ranch</title>
+<style>
+body { background:#0f0f0f; color:#eaeaea; font-family:'Cinzel', serif; padding:20px; margin:0; }
+h1 { text-align:center; margin-bottom:20px; font-size:26px; color:#ca0000; }
+table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+th, td { border:1px solid #2c2c2c; padding:8px; text-align:center; vertical-align:top; }
+th { background:#1c1c1c; font-size:14px; }
+td { background:#141414; font-size:14px; }
+input, select { width:70%; padding:4px; background:#1e1e1e; border:1px solid #444; color:#fff; text-align:center; border-radius:4px; }
+input:focus, select:focus { outline:none; border-color:#eb0b0b; }
+button { padding:4px 6px; margin:2px; border:none; border-radius:4px; cursor:pointer; font-weight:bold; transition:0.2s; }
+button.add { background:#014704; color:#000; }
+button.add:hover { background:#00bd00; }
+button.remove { background:#5e0000; color:#fff; }
+button.remove:hover { background:#f80808; }
+button.clear { background:#8b1e1e; color:#fff; margin-top:10px; }
+button.clear:hover { background:#c33; }
+
+.progress-container {
+    margin-top:4px;
+    background:#2a1c0d;
+    border:1px solid #5a3e1b;
+    height:10px;
+    border-radius:5px;
+    position:relative;
+}
+.progress-container:hover .tooltiptext { visibility:visible; opacity:1; }
+
+.progress {
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#b15000,#be0000);
+    border-radius:5px;
+    transition:width 0.5s ease;
+}
+
+.progress-text {
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    font-size:10px;
+    color:#fff;
+    font-weight:bold;
+    text-shadow:1px 1px 2px #000;
+}
+
+.tooltiptext {
+    visibility:hidden;
+    width:200px;
+    background:#222;
+    color:#fff;
+    text-align:left;
+    border-radius:6px;
+    padding:5px;
+    position:absolute;
+    z-index:10;
+    top:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    white-space:pre-line;
+    opacity:0;
+    transition:opacity 0.3s;
+}
+
+.resumo { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; }
+.box { background:#1a1a1a; border:1px solid #333; padding:15px; text-align:center; border-radius:8px; }
+.box span { display:block; font-size:20px; margin-top:5px; color:#9b0000; }
+
+#metadados {
+    position:fixed;
+    bottom:0;
+    left:0;
+    font-size:12px;
+    color:#f77e7e;
+    opacity:0.2;
+    pointer-events:none;
+    user-select:none;
+    z-index:-1;
+    padding:5px;
+}
+/* CORES TOTAL PEIXE POR PERÍODO */
+.peixe-dia {
+    color: #00c853;
+    text-shadow: 0 0 8px rgba(0,200,83,0.6);
+}
+
+.peixe-semana {
+    color: #2979ff;
+    text-shadow: 0 0 8px rgba(41,121,255,0.6);
+}
+
+.peixe-mes {
+    color: #aa00ff;
+    text-shadow: 0 0 8px rgba(170,0,255,0.6);
+}
+
+.peixe-total {
+    color: #ffd600; /* dourado */
+    text-shadow: 0 0 8px rgba(255,214,0,0.6);
+}
+</style>
+</head>
+<body>
+<section id="cloudLogin" class="box" style="max-width:440px;margin:25px auto">
+<h1>Património The Ranch</h1><form id="loginForm"><p><input id="cloudEmail" type="email" placeholder="Email" autocomplete="username" required></p><p><input id="cloudPassword" type="password" placeholder="Palavra-passe" autocomplete="current-password" required></p><button class="add" type="submit">Iniciar sessão</button></form><p id="loginStatus" role="status">A verificar sessão…</p></section>
+<section id="cloudBar" class="box" hidden><span id="cloudStatus" role="status" style="font-size:14px;color:#e5c06a"></span><button id="cloudSave">Guardar agora</button><button id="cloudRefresh">Atualizar da nuvem</button><button id="cloudExport">Exportar cópia JSON</button><button id="cloudImport">Importar JSON</button><input id="cloudFile" type="file" accept=".json,application/json" hidden><button id="cloudLogout">Terminar sessão</button></section>
+<main id="ranchApp" hidden>
+
+<h1>Patrimonio The Ranch</h1>
+
+<table>
+<thead>
+<tr>
+<th>Banco</th>
+<th>Dinheiro</th>
+<th>Cofre de Valores</th>
+</tr>
+</thead>
+<tbody id="bancos"></tbody>
+</table>
+
+<button class="clear" onclick="limparTudo()">Limpar Tudo</button>
+
+<div class="resumo">
+<div class="box">Dinheiro Total<span id="dinheiroTotal">0 $</span></div>
+<div class="box">Pesos Totais<span id="pesosTotal" style="color:#e5c06a">0 pesos</span></div>
+<div class="box">Itens Totais<span id="ouroTotal">0</span></div>
+<div class="box">Valor dos Itens<span id="valorOuro">0 $</span></div>
+<div class="box">Património Total<span id="patrimonio">0 $</span></div>
+</div>  <!-- FECHO DA RESUMO -->
+
+<div class="box">
+    <strong>Transporte</strong>
+
+    <div style="margin-top:8px;">
+        <button class="add" onclick="selecionarTransporte('carroca')">Carroças</button>
+        <button class="add" onclick="selecionarTransporte('barco')">Barcos</button>
+    </div>
+
+    <div id="painelTransporte" style="margin-top:10px;"></div>
+</div>
+
+<div class="box" style="opacity:0.6;">
+    Dividas a Cobrar
+    <span id="dividaTotal">0 $</span>
+
+    <div style="margin-top:8px;">
+        <input type="text" id="dividaNome" placeholder="Nome"
+       style="width:30%; background:#111; color:#fff; border:1px solid #444;">
+<input type="text" id="dividaCorreio" placeholder="Correio"
+       style="width:30%; background:#111; color:#fff; border:1px solid #444;">
+<input type="number" id="dividaValorInput" placeholder="Valor"
+       style="width:30%; background:#111; color:#f77; border:1px solid #444;">
+<button class="add" onclick="addDivida()">+</button>
+
+    </div>
+
+    <div id="listaDividas" style="margin-top:8px; font-size:12px;"></div>
+</div>
+</div>
+
+<div class="box" style="opacity:0.6;">
+    <span id="tituloPeixe">TOTAL PEIXE VENDIDO</span>
+    <span id="peixeTotal">0 $</span>
+	
+	<div style="font-size:12px; margin-top:6px; color:#aaa;">
+    Hoje: <strong id="peixeHoje">0 $</strong><br>
+    Semana: <strong id="peixeSemana">0 $</strong><br>
+    Mês: <strong id="peixeMes">0 $</strong>
+</div>
+
+<div style="margin-top:8px; font-size:12px; color:#aaa;">Consultar vendas em:
+    <select id="peixeMoedaResumo" onchange="atualizarVistaPeixe()" style="width:160px;">
+        <option value="dolar">Dólares ($)</option>
+        <option value="pesos">Pesos mexicanos</option>
+    </select>
+</div>
+
+<div style="margin-top:10px;">
+    <button class="add" onclick="mostrarGrafico('dia')">Diário</button>
+    <button class="add" onclick="mostrarGrafico('semana')">Semanal</button>
+    <button class="add" onclick="mostrarGrafico('mes')">Mensal</button>
+	<button class="add" onclick="mostrarGrafico('ano')">Anual</button>
+    <button class="add" onclick="mostrarGrafico('total')">TOTAL</button>
+</div>
+
+<div id="graficoPeixeContainer" style="width:100%; height:240px; margin:10px auto 0; position:relative;">
+    <canvas id="graficoPeixe"></canvas>
+</div>
+
+    <div style="margin-top:8px;">
+<input type="text" id="peixeNome" placeholder="VENDAS"
+style="width:25%; background:#111; color:#fff; border:1px solid #444;">
+
+<input type="number" id="peixeQuantidade" placeholder="Qtd"
+style="width:15%; background:#111; color:#fff; border:1px solid #444;">
+
+<input type="number" id="peixeValorInput" placeholder="Valor"
+style="width:20%; background:#111; color:#7fdaff; border:1px solid #444;">
+
+<select id="peixeMoeda" style="width:18%; background:#111; color:#e5c06a; border:1px solid #444;" aria-label="Moeda da venda de peixe">
+<option value="dolar">Dólares ($)</option>
+<option value="pesos">Pesos</option>
+</select>
+
+<input type="date" id="peixeData"
+style="width:25%; background:#111; color:#fff; border:1px solid #444;">
+
+<button class="add" onclick="addPeixe()">+</button>
+    </div>
+
+    <!-- Movimentos bancários na secção de vendas -->
+    <div style="margin-top:14px; padding:10px; border:1px solid #444; border-radius:6px;">
+        <strong style="color:#e5c06a;">Movimentos dos Bancos</strong>
+        <div style="margin-top:8px;">
+            <select id="vendaBanco" style="width:45%;"></select>
+            <select id="vendaMoeda" style="width:20%;"></select>
+            <input type="number" id="vendaBancoValor" min="0" step="any" placeholder="Valor" style="width:25%;">
+            <button class="add" onclick="movimentarBancoVenda('deposito')">Depositar</button>
+            <button class="remove" onclick="movimentarBancoVenda('levantamento')">Levantar</button>
+        </div>
+        <div id="vendaBancoSaldo" style="margin-top:7px; font-size:12px; color:#e5c06a;"></div>
+        <div id="vendaProgressoDolares" style="margin-top:9px;">
+            <div id="vendaTextoDolares" style="font-size:11px; color:#ddd;"></div>
+            <div class="progress-container"><div class="progress" id="vendaBarraDolares"></div><div class="progress-text" id="vendaPercentDolares">0%</div></div>
+        </div>
+        <div id="vendaProgressoPesos" style="margin-top:9px; display:none;">
+            <div id="vendaTextoPesos" style="font-size:11px; color:#e5c06a;"></div>
+            <div class="progress-container"><div class="progress" id="vendaBarraPesos" style="background:linear-gradient(90deg,#8b6914,#e5c06a)"></div><div class="progress-text" id="vendaPercentPesos">0%</div></div>
+        </div>
+
+        <div style="margin-top:14px; border-top:1px solid #444; padding-top:10px;">
+            <span id="tituloResumoBancos">RESUMO BANCÁRIO</span>
+            <div style="font-size:13px; margin-top:6px;">
+                <strong style="color:#00c853;">Depósitos: <b id="resumoDepositos">0</b></strong><br>
+                <strong style="color:#ff7777;">Levantamentos: <b id="resumoLevantamentos">0</b></strong><br>
+                <strong style="color:#e5c06a;">Movimento líquido: <b id="resumoLiquido">0</b></strong>
+            </div>
+            <div style="margin-top:8px;">
+                <select id="resumoBancoFiltro" style="width:45%;" onchange="mostrarGraficoBancos()"></select>
+                <select id="resumoBancoMoeda" style="width:25%;" onchange="mostrarGraficoBancos()"><option value="dinheiro">Dólares ($)</option><option value="pesos">Pesos</option></select>
+            </div>
+            <div style="margin-top:10px;">
+                <button class="add" onclick="mostrarGraficoBancos('dia')">Diário</button>
+                <button class="add" onclick="mostrarGraficoBancos('semana')">Semanal</button>
+                <button class="add" onclick="mostrarGraficoBancos('mes')">Mensal</button>
+                <button class="add" onclick="mostrarGraficoBancos('ano')">Anual</button>
+                <button class="add" onclick="mostrarGraficoBancos('total')">TOTAL</button>
+            </div>
+            <div style="width:100%; height:240px; margin:10px auto 0; position:relative;"><canvas id="graficoBancos"></canvas></div>
+        </div>
+    </div>
+    <div id="listaPeixe" style="margin-top:8px; font-size:12px;"></div>
+    <div id="listaMovimentosBancos" style="margin-top:10px; font-size:12px;"></div>
+</div>
+
+</main>
+<script type="text/plain" id="originalApp">
+
+const BANCOS = [
+  {nome:"Armadillo", limite:100000},
+  {nome:"Annesburg", limite:100000},
+  {nome:"Blackwater", limite:160000},
+  {nome:"Saint Denis Casino", limite:100000},
+  {nome:"Guarma", limite:500000},
+  {nome:"Rhodes", limite:100000},
+  {nome:"Saint Denis", limite:100000},
+  {nome:"Strawberry", limite:100000},
+  {nome:"Tumbleweed", limite:100000},
+  {nome:"Valentine", limite:100000},
+  {nome:"Van Horn", limite:100000},
+  {nome:"Chuparosa", limite:1000000},
+  {nome:"Nordheim", limite:100000},
+  {nome:"Las Hermanas", limite:100000},
+  {nome:"Casa Madruga", limite:100000},
+  {nome:"Torquemada", limite:100000}
+];
+
+const BANCOS_PESOS = new Set(["Chuparosa", "Las Hermanas", "Casa Madruga", "Torquemada"]);
+const LIMITE_COFRE = 1000; // Barras, Ruby e Moedas
+const ITENS = {
+    barras:{nome:"Barras de Ouro", valor:250},
+    ruby:{nome:"Ruby", valor:1000},
+    moedas:{nome:"Moedas de Ouro", valor:3},
+    titulos:{nome:"Titulos do Tesouro", valor:900},
+    acoes:{nome:"Acoes da Bolsa", valor:1000}
+};
+
+// Preserva os dados existentes e acrescenta os novos bancos sem apagar saldos.
+const bancosOriginais = [
+  "Armadillo", "Annesburg", "Blackwater", "Saint Denis Casino", "Guarma",
+  "Mexico", "Rhodes", "Saint Denis", "Strawberry", "Tumbleweed",
+  "Valentine", "Van Horn"
+];
+const criarBancoVazio = () => ({
+  dinheiro: 0,
+  pesos: 0,
+  itens: {barras:0, ruby:0, moedas:0, titulos:0, acoes:0}
+});
+const dadosGuardados = JSON.parse(ranchStorage.getItem("patrimonio") || "null");
+// A ordem antiga incluía Mexico. Mantemos a correspondência dos restantes
+// bancos ao carregar os saldos já guardados, mesmo depois de o remover.
+const ordemAnterior = [
+  "Armadillo", "Annesburg", "Blackwater", "Saint Denis Casino", "Guarma",
+  "Mexico", "Rhodes", "Saint Denis", "Strawberry", "Tumbleweed",
+  "Valentine", "Van Horn", "Chuparosa", "Nordheim", "Las Hermanas",
+  "Casa Madruga", "Torquemada"
+];
+const ordemGuardada = Array.isArray(dadosGuardados) && dadosGuardados.length === ordemAnterior.length
+  ? ordemAnterior
+  : BANCOS.map(b => b.nome);
+let dados = BANCOS.map(b => {
+  const indice = ordemGuardada.indexOf(b.nome);
+  const anterior = Array.isArray(dadosGuardados) && indice >= 0 ? dadosGuardados[indice] : null;
+  return anterior && typeof anterior === "object"
+    ? { ...criarBancoVazio(), ...anterior, itens: {...criarBancoVazio().itens, ...(anterior.itens || {})} }
+    : criarBancoVazio();
+});
+// Corrigir bancos antigos sem Ruby
+dados.forEach(b => {
+    b.pesos = Math.max(0, Number(b.pesos) || 0);
+    b.itens.barras  = b.itens.barras  || 0;
+    b.itens.ruby    = b.itens.ruby    || 0;
+    b.itens.moedas  = b.itens.moedas  || 0;
+    b.itens.titulos = b.itens.titulos || 0;
+    b.itens.acoes   = b.itens.acoes   || 0;
+});
+
+const tbody = document.getElementById("bancos");
+
+BANCOS.forEach((b,i)=>{
+    tbody.innerHTML += `
+    <tr>
+    <td>${escapeHtml(b.nome)}</td>
+    <td>
+        <div id="sd${i}">0 $</div>
+        <input type="number" id="din${i}" placeholder="Valor">
+        <button class="add" onclick="alterarDinheiro(${i},1)">+</button>
+        <button class="remove" onclick="alterarDinheiro(${i},-1)">−</button>
+        <div class="progress-container">
+            <div class="progress" id="pd${i}"></div>
+            <div class="progress-text" id="tpd${i}">0%</div>
+        </div>
+        ${BANCOS_PESOS.has(b.nome) ? `
+        <div style="margin-top:12px; padding-top:8px; border-top:1px solid #554422; color:#e5c06a;">Pesos mexicanos</div>
+        <div id="sp${i}" style="color:#e5c06a; margin:5px 0;">0 pesos</div>
+        <input type="number" min="0" step="any" id="pes${i}" placeholder="Valor em pesos">
+        <button class="add" onclick="alterarPesos(${i},1)">+</button>
+        <button class="remove" onclick="alterarPesos(${i},-1)">−</button>
+        <div class="progress-container"><div class="progress" id="pp${i}" style="background:linear-gradient(90deg,#8b6914,#e5c06a)"></div><div class="progress-text" id="tpp${i}">0%</div></div>
+        ` : ''}
+    </td>
+    <td>
+        <select id="tipo${i}">
+    <option value="barras">Barras de Ouro</option>
+    <option value="ruby">Ruby</option>
+    <option value="moedas">Moedas de Ouro</option>
+    <option value="titulos">Titulos do Tesouro</option>
+    <option value="acoes">Acoes da Bolsa</option>
+        </select>
+        <input type="number" id="ouro${i}" placeholder="Qtd">
+        <button class="add" onclick="alterarItem(${i},1)">+</button>
+        <button class="remove" onclick="alterarItem(${i},-1)">−</button>
+        <div style="font-size:11px; margin-top:9px; color:#e5c06a;">Barras de Ouro, Ruby e Moedas — 1.000 slots</div>
+        <div class="progress-container">
+            <div class="progress" id="po${i}"></div>
+            <div class="tooltiptext" id="tooltip${i}"></div>
+            <div class="progress-text" id="tpo${i}">0%</div>
+        </div>
+		<div style="font-size:11px; margin-top:9px; color:#8ac6ff;">Ações da Bolsa — Ilimitado</div>
+        <!-- Barra de progresso para AÇÕES -->
+        <div class="progress-container" style="margin-top:6px;">
+        <div class="progress" id="pa${i}" style="background:linear-gradient(90deg,#005d99,#31aaff)"></div>
+        <div class="progress-text" id="tpa${i}">Ações</div>
+</div>
+
+<div style="font-size:11px; margin-top:9px; color:#b6e9b6;">Títulos do Tesouro — ilimitados</div>
+        <!-- Barra de progresso para TÍTULOS DO TESOURO -->
+        <div class="progress-container" style="margin-top:6px;">
+        <div class="progress" id="pt${i}" style="background:linear-gradient(90deg,#146b31,#37c970)"></div>
+        <div class="progress-text" id="tpt${i}">Títulos</div>
+</div>
+
+    </td>
+    </tr>`;
+});
+
+function alterarDinheiro(i,op){
+    const v = Number(document.getElementById("din"+i).value)||0;
+    if(!v) return;
+    dados[i].dinheiro=Math.min(Math.max(dados[i].dinheiro+v*op,0),BANCOS[i].limite);
+    document.getElementById("din"+i).value='';
+    salvar(); atualizar();
+}
+
+function alterarPesos(i,op){
+    if(!BANCOS_PESOS.has(BANCOS[i].nome)) return;
+    const input = document.getElementById("pes"+i);
+    const valor = Number(input.value);
+    if(!Number.isFinite(valor) || valor <= 0) return;
+    dados[i].pesos = Math.min(Math.max((dados[i].pesos || 0) + valor * op, 0), BANCOS[i].limite);
+    input.value = '';
+    salvar(); atualizar();
+}
+
+function alterarItem(i,op){
+    const tipo = document.getElementById("tipo"+i).value;
+    const input = document.getElementById("ouro"+i);
+    const v = Number(input.value);
+    if(!Number.isSafeInteger(v) || v <= 0) return;
+
+    const atual = dados[i].itens[tipo];
+    if(op > 0){
+        if(tipo === "titulos" || tipo === "acoes"){
+            dados[i].itens[tipo] += v;
+        } else {
+            const ocupado = dados[i].itens.barras + dados[i].itens.ruby + dados[i].itens.moedas;
+            const livres = Math.max(0, LIMITE_COFRE - ocupado);
+            dados[i].itens[tipo] += Math.min(v, livres);
+        }
+    } else {
+        dados[i].itens[tipo] = Math.max(0, atual - v);
+    }
+    input.value = '';
+    salvar(); atualizar();
+}
+
+(function(){
+    const sigBase64 = "TkRjdXN0b21z"; 
+    const sig = atob(sigBase64);
+    const el = document.createElement("div");
+    el.id="metadados";
+    el.innerText=sig;
+    document.body.appendChild(el);
+})();
+
+function atualizar(){
+    let totalDin=0, totalPesos=0, totalItens=0, totalValor=0;
+    dados.forEach((b,i)=>{
+        totalDin+=b.dinheiro;
+        if(BANCOS_PESOS.has(BANCOS[i].nome)){
+            totalPesos += b.pesos || 0;
+            document.getElementById("sp"+i).innerText = b.pesos.toLocaleString("pt-PT") + " pesos";
+            atualizarBarra("pp"+i,"tpp"+i,b.pesos,BANCOS[i].limite);
+        }
+        document.getElementById("sd"+i).innerText=b.dinheiro.toLocaleString()+" $";
+        atualizarBarra("pd"+i,"tpd"+i,b.dinheiro,BANCOS[i].limite);
+
+        const totalCofre = Object.values(b.itens).reduce((a,b)=>a+b,0);
+        const ocupadoCofre = b.itens.barras + b.itens.ruby + b.itens.moedas;
+        const slotsLivres = Math.max(0, LIMITE_COFRE - ocupadoCofre);
+
+        // Ações ilimitadas: barra independente sem percentagem de capacidade.
+        document.getElementById("pa"+i).style.width = b.itens.acoes > 0 ? "100%" : "0%";
+        document.getElementById("tpa"+i).innerText = "Ações: " + b.itens.acoes.toLocaleString("pt-PT") + " (∞)";
+
+        // Títulos são ilimitados: a barra indica existência, sem percentagem de capacidade.
+        document.getElementById("pt"+i).style.width = b.itens.titulos > 0 ? "100%" : "0%";
+        document.getElementById("tpt"+i).innerText = "Títulos: " + b.itens.titulos.toLocaleString("pt-PT") + " (∞)";
+
+        const percCofre = Math.min(ocupadoCofre / LIMITE_COFRE * 100, 100);
+        document.getElementById("po"+i).style.width = percCofre + "%";
+        document.getElementById("tpo"+i).innerText = "Cofre: " + ocupadoCofre.toLocaleString("pt-PT") + " / " + LIMITE_COFRE;
+
+        document.getElementById("tooltip"+i).innerText =
+`Barras de Ouro: ${b.itens.barras}
+Ruby: ${b.itens.ruby}
+Moedas de Ouro: ${b.itens.moedas}
+Slots Livres (Barras/Ruby/Moedas): ${slotsLivres} / ${LIMITE_COFRE}
+Ações da Bolsa: ${b.itens.acoes} (ilimitadas)
+Títulos do Tesouro: ${b.itens.titulos} (ilimitados)`;
+
+        totalItens+=totalCofre;
+        totalValor+=
+    b.itens.barras*ITENS.barras.valor +
+    b.itens.ruby*ITENS.ruby.valor +
+    b.itens.moedas*ITENS.moedas.valor +
+    b.itens.titulos*ITENS.titulos.valor +
+    b.itens.acoes*ITENS.acoes.valor;
+    });
+
+    document.getElementById("dinheiroTotal").innerText=totalDin.toLocaleString()+" $";
+    document.getElementById("pesosTotal").innerText=totalPesos.toLocaleString("pt-PT")+" pesos";
+    document.getElementById("ouroTotal").innerText=totalItens;
+    document.getElementById("valorOuro").innerText=totalValor.toLocaleString()+" $";
+    document.getElementById("patrimonio").innerText=(totalDin+totalValor).toLocaleString()+" $";
+    if(document.getElementById("vendaBanco")?.options.length) atualizarBancoVendaSelecionado();
+}
+
+function atualizarBarra(id,tid,valor,limite){
+    const p=Math.min((valor/limite)*100,100);
+    document.getElementById(id).style.width=p+"%";
+    document.getElementById(tid).innerText=Math.floor(p)+"%";
+}
+
+function limparTudo(){
+    if(!confirm("Tem a certeza que quer limpar todos os bancos?")) return;
+    dados=BANCOS.map(()=>({
+    dinheiro:0,
+    pesos:0,
+    itens:{barras:0,ruby:0,moedas:0,titulos:0,acoes:0}
+}));
+    salvar(); atualizar();
+}
+
+function salvar(){ ranchStorage.setItem("patrimonio",JSON.stringify(dados)); }
+function salvarTransporte(){
+    ranchStorage.setItem("transporte", JSON.stringify(transporte));
+}
+
+function selecionarTransporte(tipo){
+    transporte.modo = tipo;
+    salvarTransporte();
+    renderTransporte();
+}
+
+atualizar();
+
+
+let dividas = JSON.parse(ranchStorage.getItem("dividas_lista")) || [];
+
+function renderTransporte(){
+    const painel = document.getElementById("painelTransporte");
+    if(!painel) return;
+
+    painel.innerHTML = "";
+
+    if(transporte.modo === "carroca"){
+        renderCarrocas(painel);
+    } else {
+        renderBarco(painel);
+    }
+}
+
+function renderDividas(){
+    const lista = document.getElementById("listaDividas");
+    lista.innerHTML = "";
+    let total = 0;
+
+    dividas.forEach((d,i)=>{
+    total += d.valor;
+    lista.innerHTML += `
+    <div>
+        <strong>${escapeHtml(d.nome)}</strong> (${escapeHtml(d.correio || "Sem correio")}): 
+        ${d.valor.toLocaleString()} $
+        <button class="remove" onclick="removerDivida(${i})">×</button>
+    </div>`;
+});
+
+
+    document.getElementById("dividaTotal").innerText =
+        total.toLocaleString() + " $";
+
+    ranchStorage.setItem("dividas_lista", JSON.stringify(dividas));
+}
+
+function addDivida(){
+    const nome = dividaNome.value.trim();
+    const correio = dividaCorreio.value.trim();
+    const valor = Number(dividaValorInput.value) || 0;
+    if(!nome || !correio || !valor) return;
+
+    dividas.push({ nome, correio, valor });
+
+    dividaNome.value = '';
+    dividaCorreio.value = '';
+    dividaValorInput.value = '';
+
+    renderDividas();
+}
+
+
+function removerDivida(i){
+    dividas.splice(i,1);
+    renderDividas();
+}
+
+renderDividas();
+
+// Histórico separado das vendas de peixe: não altera os gráficos nem os totais de vendas.
+let movimentosBancos = JSON.parse(ranchStorage.getItem("movimentos_bancos_lista") || "[]");
+if(!Array.isArray(movimentosBancos)) movimentosBancos = [];
+
+
+let graficoBancos = null;
+let periodoBancos = ranchStorage.getItem("bancos_periodo_ativo") || "dia";
+function mostrarGraficoBancos(tipo = periodoBancos){
+    periodoBancos = tipo;
+    ranchStorage.setItem("bancos_periodo_ativo", tipo);
+    const banco = document.getElementById("resumoBancoFiltro").value;
+    const moeda = document.getElementById("resumoBancoMoeda").value;
+    const agora = new Date();
+    const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    const inicioSemana = new Date(hoje); inicioSemana.setDate(hoje.getDate() - 6);
+    const inicio = tipo === "dia" ? hoje : tipo === "semana" ? inicioSemana : tipo === "mes" ? new Date(agora.getFullYear(), agora.getMonth(), 1) : tipo === "ano" ? new Date(agora.getFullYear(), 0, 1) : null;
+    const grupos = new Map();
+    let depositos = 0, levantamentos = 0;
+    for(const m of movimentosBancos){
+        if(m.moeda !== moeda || (banco && m.banco !== banco)) continue;
+        const d = new Date(m.data), v = Number(m.valor);
+        if(!Number.isFinite(d.getTime()) || !Number.isFinite(v) || v <= 0 || (inicio && (d < inicio || d > agora))) continue;
+        if(m.tipo !== "deposito" && m.tipo !== "levantamento") continue;
+        const chave = tipo === "dia" ? new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()).getTime() : (tipo === "ano" || tipo === "total") ? new Date(d.getFullYear(),d.getMonth(),1).getTime() : new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+        if(!grupos.has(chave)) grupos.set(chave, [0,0]);
+        if(m.tipo === "deposito"){ depositos += v; grupos.get(chave)[0] += v; }
+        else { levantamentos += v; grupos.get(chave)[1] += v; }
+    }
+    const fmt = v => v.toLocaleString("pt-PT") + (moeda === "pesos" ? " pesos" : " $");
+    document.getElementById("tituloResumoBancos").textContent = "RESUMO BANCÁRIO — " + ({dia:"HOJE",semana:"ÚLTIMOS 7 DIAS",mes:"MÊS",ano:"ANO",total:"TOTAL"}[tipo] || "TOTAL");
+    document.getElementById("resumoDepositos").textContent = fmt(depositos);
+    document.getElementById("resumoLevantamentos").textContent = fmt(levantamentos);
+    document.getElementById("resumoLiquido").textContent = fmt(depositos - levantamentos);
+    if(typeof Chart === "undefined") return;
+    const chaves = [...grupos.keys()].sort((a,b)=>a-b);
+    const labels = chaves.map(k => { const d = new Date(k); return tipo === "dia" ? d.toLocaleTimeString("pt-PT", {hour:"2-digit",minute:"2-digit"}) : (tipo === "ano" || tipo === "total") ? d.toLocaleDateString("pt-PT",{month:"short",year:"numeric"}) : d.toLocaleDateString("pt-PT"); });
+    if(graficoBancos) graficoBancos.destroy();
+    graficoBancos = new Chart(document.getElementById("graficoBancos"), {type:"bar",data:{labels,datasets:[{label:"Depósitos",data:chaves.map(k=>grupos.get(k)[0]),backgroundColor:"#00a844"},{label:"Levantamentos",data:chaves.map(k=>grupos.get(k)[1]),backgroundColor:"#9b0000"}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#eaeaea"}}},scales:{x:{ticks:{color:"#ccc"}},y:{beginAtZero:true,ticks:{color:"#ccc"},title:{display:true,text:moeda === "pesos" ? "Pesos" : "Dólares ($)",color:"#ccc"}}}}});
+}
+
+function iniciarBancosVendas(){
+    const seletor = document.getElementById("vendaBanco");
+    seletor.innerHTML = BANCOS.map((b,i) => `<option value="${i}">${escapeHtml(b.nome)}</option>`).join("");
+    document.getElementById("resumoBancoFiltro").innerHTML = '<option value="">Todos os bancos</option>' + BANCOS.map(b => `<option value="${escapeHtml(b.nome)}">${escapeHtml(b.nome)}</option>`).join("");
+    seletor.addEventListener("change", atualizarBancoVendaSelecionado);
+    document.getElementById("vendaMoeda").addEventListener("change", atualizarBancoVendaSelecionado);
+    atualizarBancoVendaSelecionado();
+    renderMovimentosBancos();
+}
+
+function atualizarBancoVendaSelecionado(){
+    const i = Number(document.getElementById("vendaBanco").value);
+    const moeda = document.getElementById("vendaMoeda");
+    const anterior = moeda.value;
+    moeda.innerHTML = `<option value="dinheiro">Dólares ($)</option>` +
+        (BANCOS_PESOS.has(BANCOS[i].nome) ? `<option value="pesos">Pesos</option>` : "");
+    if([...moeda.options].some(o => o.value === anterior)) moeda.value = anterior;
+    const tipo = moeda.value;
+    const valor = Number(dados[i][tipo]) || 0;
+    const unidade = tipo === "pesos" ? "pesos" : "$";
+    document.getElementById("vendaBancoSaldo").textContent =
+        `Saldo em ${BANCOS[i].nome}: ${valor.toLocaleString("pt-PT")} ${unidade} / ${BANCOS[i].limite.toLocaleString("pt-PT")} ${unidade}`;
+    // Barras de progresso independentes para dólares e pesos no banco selecionado.
+    const limite = BANCOS[i].limite;
+    const atualizarProgresso = (tipo, textoId, barraId, percentId, unidade) => {
+        const saldo = Number(dados[i][tipo]) || 0;
+        const percentagem = limite > 0 ? Math.min(100, Math.max(0, saldo / limite * 100)) : 0;
+        document.getElementById(textoId).textContent =
+            `${unidade}: ${saldo.toLocaleString("pt-PT")} / ${limite.toLocaleString("pt-PT")}`;
+        document.getElementById(barraId).style.width = percentagem + "%";
+        document.getElementById(percentId).textContent = Math.floor(percentagem) + "%";
+    };
+    atualizarProgresso("dinheiro", "vendaTextoDolares", "vendaBarraDolares", "vendaPercentDolares", "Dólares ($)");
+    const aceitaPesos = BANCOS_PESOS.has(BANCOS[i].nome);
+    document.getElementById("vendaProgressoPesos").style.display = aceitaPesos ? "block" : "none";
+    if(aceitaPesos) atualizarProgresso("pesos", "vendaTextoPesos", "vendaBarraPesos", "vendaPercentPesos", "Pesos mexicanos");
+}
+
+function movimentarBancoVenda(tipo){
+    const i = Number(document.getElementById("vendaBanco").value);
+    const moeda = document.getElementById("vendaMoeda").value;
+    const input = document.getElementById("vendaBancoValor");
+    const valor = Number(input.value);
+    if(!Number.isFinite(valor) || valor <= 0){ alert("Introduza um valor válido superior a zero."); return; }
+    const atual = Number(dados[i][moeda]) || 0;
+    const limite = BANCOS[i].limite;
+    if(tipo === "deposito" && atual + valor > limite){
+        alert(`O depósito ultrapassa o limite de ${limite.toLocaleString("pt-PT")} deste banco.`); return;
+    }
+    if(tipo === "levantamento" && valor > atual){
+        alert("Saldo insuficiente para este levantamento."); return;
+    }
+    dados[i][moeda] = tipo === "deposito" ? atual + valor : atual - valor;
+    movimentosBancos.unshift({ banco:BANCOS[i].nome, moeda, tipo, valor, data:new Date().toISOString() });
+    ranchStorage.setItem("movimentos_bancos_lista", JSON.stringify(movimentosBancos));
+    input.value = "";
+    salvar();
+    atualizar();
+    renderMovimentosBancos();
+}
+
+function renderMovimentosBancos(){
+    const lista = document.getElementById("listaMovimentosBancos");
+    if(!lista) return;
+    mostrarGraficoBancos();
+    lista.innerHTML = `<div style="color:#e5c06a; margin-bottom:6px;"><strong>Histórico de Depósitos e Levantamentos</strong></div>`;
+    if(!movimentosBancos.length){
+        lista.insertAdjacentHTML("beforeend", `<div style="color:#999;">Sem movimentos registados.</div>`);
+        return;
+    }
+    movimentosBancos.forEach((m,i) => {
+        const linha = document.createElement("div");
+        linha.style.cssText = "padding:5px; border-bottom:1px solid #333;";
+        const cor = m.tipo === "deposito" ? "#00c853" : "#ff7777";
+        const acao = m.tipo === "deposito" ? "Depósito" : "Levantamento";
+        const unidade = m.moeda === "pesos" ? "pesos" : "$";
+        const data = new Date(m.data);
+        linha.textContent = `${acao} — ${m.banco} — ${Number(m.valor).toLocaleString("pt-PT")} ${unidade} — ${Number.isNaN(data.getTime()) ? "" : data.toLocaleString("pt-PT")}`;
+        linha.style.color = cor;
+        lista.appendChild(linha);
+    });
+}
+
+let peixes = JSON.parse(ranchStorage.getItem("peixe_lista")) || [];
+let transporte = JSON.parse(ranchStorage.getItem("transporte")) || {
+    modo: "carroca",
+    carrocas: [],
+    barcos: []
+};
+// 🔧 MIGRAÇÃO DE DADOS ANTIGOS
+if(!transporte.carrocas) transporte.carrocas = [];
+if(!transporte.barcos) transporte.barcos = [];
+
+// remover estrutura antiga de barco único (se existir)
+if(transporte.barco){
+    delete transporte.barco;
+    salvarTransporte();
+}
+
+const PERIODO_ATIVO_KEY = "peixe_periodo_ativo";
+let graficoPeixe = null;
+
+function renderCarrocas(painel){
+
+    painel.innerHTML += `
+        <div style="margin-bottom:6px;">
+            <button class="add" onclick="adicionarCarroca()">+ Carroça</button>
+        </div>
+    `;
+
+    transporte.carrocas.forEach((c, i) => {
+        painel.innerHTML += `
+        <div style="border:1px solid #333; padding:6px; margin-bottom:6px;">
+            <input type="text"value="${escapeHtml(c.nome)}"onchange="renomearCarroca(${i}, this.value)"
+			style="width:140px; background:#111; color:#fff; border:1px solid #444;">
+            <button class="remove" onclick="removerCarroca(${i})">×</button><br>
+
+            Capacidade:
+            <input type="number" value="${c.capacidade}"
+            onchange="alterarCapacidadeCarroca(${i}, this.value)"
+            style="width:70px;">
+
+            ${renderItensTransporte("carroca", i)}
+			${renderBarraOcupacao(
+    calcularOcupacao(c.itens),
+    c.capacidade
+)}
+        </div>`;
+    });
+}
+
+function adicionarCarroca(){
+    if(transporte.carrocas.length >= 10) return;
+    transporte.carrocas.push({
+    nome: "Carroça " + (transporte.carrocas.length + 1),
+    capacidade: 1000,
+    itens: criarItensVazios()
+});
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+function adicionarBarco(){
+    transporte.barcos.push({
+        nome: "Barco " + (transporte.barcos.length + 1),
+        capacidade: 2500,
+        itens: criarItensVazios()
+    });
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+function removerBarco(i){
+    transporte.barcos.splice(i,1);
+    salvarTransporte();
+    renderTransporte();
+}
+
+function removerCarroca(i){
+    transporte.carrocas.splice(i,1);
+    salvarTransporte();
+    renderTransporte();
+}
+
+function alterarCapacidadeCarroca(i, valor){
+    transporte.carrocas[i].capacidade = Number(valor) || 0;
+    salvarTransporte();
+}
+
+function renomearCarroca(i, nome){
+    transporte.carrocas[i].nome = nome || ("Carroça " + (i+1));
+    salvarTransporte();
+}
+
+function renderBarco(painel){
+
+    painel.innerHTML += `
+        <div style="margin-bottom:6px;">
+            <button class="add" onclick="adicionarBarco()">+ Barco</button>
+        </div>
+    `;
+
+    transporte.barcos.forEach((b, i) => {
+        painel.innerHTML += `
+        <div style="border:1px solid #333; padding:6px; margin-bottom:6px;">
+            
+            <input type="text"
+            value="${escapeHtml(b.nome)}"
+            onchange="renomearBarco(${i}, this.value)"
+            style="width:160px; background:#111; color:#fff; border:1px solid #444;">
+
+            <button class="remove" onclick="removerBarco(${i})">×</button><br>
+
+            Capacidade Máx: ${b.capacidade}
+
+            ${renderItensTransporte("barco", i)}
+
+            ${renderBarraOcupacao(
+                calcularOcupacao(b.itens),
+                b.capacidade
+            )}
+        </div>`;
+    });
+}
+
+function renomearBarco(i, nome){
+    transporte.barcos[i].nome = nome || ("Barco " + (i+1));
+    salvarTransporte();
+}
+
+function criarItensVazios(){
+    return {
+        comida: 0,
+        armasLegais: 0,
+        armasIlegais: 0,
+        peixe: 0,
+        outros: {}   // ✅ objeto para múltiplos “outros”
+    };
+}
+
+function calcularOcupacao(itens){
+    let total = 0;
+
+    Object.entries(itens).forEach(([k,v])=>{
+        if(k === "outros"){
+            total += Object.values(v).reduce((a,b)=>a+b,0);
+        } else {
+            total += v;
+        }
+    });
+
+    return total;
+}
+
+function renderBarraOcupacao(usado, capacidade){
+    const percent = capacidade > 0
+        ? Math.min((usado / capacidade) * 100, 100)
+        : 0;
+
+    return `
+    <div class="progress-container" style="margin-top:6px;">
+        <div class="progress" style="width:${percent}%"></div>
+        <div class="progress-text">
+            ${usado} / ${capacidade}
+        </div>
+    </div>`;
+}
+
+function renderItensTransporte(tipo,index){
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    let html = `<div style="margin-top:6px;">`;
+    ["comida","armasLegais","armasIlegais","peixe"].forEach(nome=>{
+        html += `<div style="margin-bottom:4px;">${escapeHtml(nome)}: 
+            <input type="number" min="0" value="${alvo.itens[nome]}" 
+            style="width:70px;" onchange="definirItemTransporte('${tipo}',${index},${escapeHtml(JSON.stringify(nome))},this.value)">
+        </div>`;
+    });
+
+    html += `<div style="margin-top:4px; font-weight:bold;">Outros:</div>`;
+    Object.entries(alvo.itens.outros).forEach(([nome,valor])=>{
+        html += `<div style="margin-bottom:4px;">
+            <input type="text" value="${escapeHtml(nome)}" style="width:100px;" 
+                onchange="renomearOutro('${tipo}',${index},${escapeHtml(JSON.stringify(nome))},this.value)">
+            :
+            <input type="number" min="0" value="${valor}" style="width:70px;" 
+                onchange="definirOutro('${tipo}',${index},${escapeHtml(JSON.stringify(nome))},this.value)">
+            <button onclick="removerOutro('${tipo}',${index},${escapeHtml(JSON.stringify(nome))})">×</button>
+        </div>`;
+    });
+
+    html += `<button onclick="adicionarOutro('${tipo}',${index})">+ Novo Outro</button>`;
+    html += `</div>`;
+    return html;
+}
+
+function adicionarOutro(tipo,index){
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    // Gera nome temporário único
+    let nomeNovo = "Item "+(Object.keys(alvo.itens.outros).length+1);
+    while(alvo.itens.outros[nomeNovo]) nomeNovo += "_1"; // garante nome único
+    alvo.itens.outros[nomeNovo] = 0; // cria quantidade inicial 0
+    salvarTransporte();
+    renderTransporte();
+    // Foca no input de quantidade do novo item para facilitar
+    setTimeout(()=>{
+        const inputs = document.querySelectorAll(`#painelTransporte input[type="number"]`);
+        inputs[inputs.length-1].focus();
+    },50);
+}
+
+function definirOutro(tipo,index,nome,valor){
+    valor = Math.max(Number(valor)||0,0);
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    const totalSemItem = calcularOcupacao({...alvo.itens,outros:{...alvo.itens.outros,[nome]:0}});
+    if(totalSemItem + valor > alvo.capacidade) valor = Math.max(alvo.capacidade - totalSemItem,0);
+    alvo.itens.outros[nome] = valor;
+    salvarTransporte();
+    renderTransporte();
+}
+
+function renomearOutro(tipo,index,nomeAntigo,nomeNovo){
+    nomeNovo = nomeNovo.trim();
+    if(!nomeNovo || nomeNovo===nomeAntigo) return;
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    const valor = alvo.itens.outros[nomeAntigo];
+    delete alvo.itens.outros[nomeAntigo];
+    alvo.itens.outros[nomeNovo] = valor;
+    salvarTransporte();
+    renderTransporte();
+}
+
+function removerOutro(tipo,index,nome){
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    delete alvo.itens.outros[nome];
+    salvarTransporte();
+    renderTransporte();
+}
+
+function definirItemTransporte(tipo, index, item, valor){
+    valor = Math.max(Number(valor) || 0, 0);
+
+    const alvo = tipo === "barco"
+        ? transporte.barcos[index]
+        : transporte.carrocas[index];
+
+    // calcular total sem este item
+    const totalSemItem = Object.entries(alvo.itens)
+        .filter(([k]) => k !== item)
+        .reduce((s, [,v]) => s + v, 0);
+
+    // respeitar capacidade
+    if(totalSemItem + valor > alvo.capacidade){
+        valor = Math.max(alvo.capacidade - totalSemItem, 0);
+    }
+
+    alvo.itens[item] = valor;
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+function alterarItemTransporte(tipo, index, item, delta){
+
+let alvo, capacidade;
+
+if(tipo === "barco"){
+    alvo = transporte.barcos[index].itens;
+    capacidade = transporte.barcos[index].capacidade;
+} else {
+    alvo = transporte.carrocas[index].itens;
+    capacidade = transporte.carrocas[index].capacidade;
+}
+
+    const totalAtual = Object.values(alvo).reduce((a,b)=>a+b,0);
+
+    if(delta > 0 && totalAtual >= capacidade) return;
+
+    alvo[item] = Math.max((alvo[item] || 0) + delta, 0);
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+// Registos anteriores à escolha de moeda continuam em dólares.
+function moedaPeixe(p){ return p.moeda === "pesos" ? "pesos" : "dolar"; }
+function moedaResumoPeixe(){ return document.getElementById("peixeMoedaResumo").value; }
+function formatarPeixe(valor, moeda){ return Number(valor).toLocaleString("pt-PT") + (moeda === "pesos" ? " pesos" : " $"); }
+function vendasPeixeDaMoeda(){ return peixes.filter(p => moedaPeixe(p) === moedaResumoPeixe()); }
+function atualizarVistaPeixe(){
+    atualizarTotaisPeixe();
+    mostrarGrafico(ranchStorage.getItem(PERIODO_ATIVO_KEY) || "dia");
+}
+
+function renderPeixe(){
+    const lista = document.getElementById("listaPeixe");
+    lista.innerHTML = "";
+    peixes.forEach((p,i)=>{
+        lista.innerHTML += `
+        <div>
+            <strong>${escapeHtml(p.nome)}</strong> (${p.quantidade}x)
+            <small style="color:#aaa;">
+			${new Date(p.data).toLocaleDateString("pt-PT")}
+			</small>
+            ${formatarPeixe(p.valor, moedaPeixe(p))}
+            <button class="remove" onclick="removerPeixe(${i})">×</button>
+        </div>`;
+    });
+
+    ranchStorage.setItem("peixe_lista", JSON.stringify(peixes));
+	atualizarTotaisPeixe();
+	const periodoAtual =
+    ranchStorage.getItem(PERIODO_ATIVO_KEY) || "dia";
+
+    mostrarGrafico(periodoAtual);
+}
+
+function addPeixe(){
+    const nome = peixeNome.value.trim();
+    const quantidade = Number(peixeQuantidade.value) || 0;
+    const valorUnitario = Number(peixeValorInput.value) || 0;
+    const dataInput = document.getElementById("peixeData").value;
+    const moeda = document.getElementById("peixeMoeda").value;
+
+    if(!nome || !quantidade || !valorUnitario) return;
+
+    // Se não escolher data, usa hoje
+    const data = dataInput
+        ? new Date(dataInput).toISOString()
+        : new Date().toISOString();
+
+    peixes.push({
+        nome,
+        quantidade,
+        valorUnitario,
+        valor: quantidade * valorUnitario,
+        moeda,
+        data
+    });
+
+    peixeNome.value = '';
+    peixeQuantidade.value = '';
+    peixeValorInput.value = '';
+    document.getElementById("peixeData").value = '';
+
+    renderPeixe();
+}
+
+function removerPeixe(i){
+    peixes.splice(i,1);
+    renderPeixe();
+}
+
+function agruparPorDia(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const chave = d.toLocaleDateString("pt-PT");
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function agruparPorSemana(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const ano = d.getFullYear();
+        const inicioAno = new Date(ano, 0, 1);
+        const dias = Math.floor((d - inicioAno) / 86400000);
+        const semana = Math.ceil((dias + inicioAno.getDay() + 1) / 7);
+        const chave = `Semana ${semana} / ${ano}`;
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function agruparPorMes(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const mes = d.toLocaleString("pt-PT", { month: "long" });
+        const ano = d.getFullYear();
+        const chave = `${mes} ${ano}`;
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function agruparPorAno(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const ano = d.getFullYear();
+        const chave = ano.toString();
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function calcularTotalPorTipo(tipo){
+    let total = 0;
+    const hoje = new Date();
+
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+
+        if(tipo === "dia"){
+            if(d.toLocaleDateString("pt-PT") === hoje.toLocaleDateString("pt-PT")){
+                total += p.valor;
+            }
+        }
+
+        if(tipo === "semana"){
+            const diffDias = (hoje - d) / 86400000;
+            if(diffDias <= 7){
+                total += p.valor;
+            }
+        }
+
+        if(tipo === "mes"){
+            if(d.getMonth() === hoje.getMonth() &&
+               d.getFullYear() === hoje.getFullYear()){
+                total += p.valor;
+            }
+        }
+		
+		if(tipo === "ano"){
+            if(d.getFullYear() === hoje.getFullYear()){
+                total += p.valor;
+    }
+}
+    });
+
+    return total;
+}
+
+function mostrarGrafico(tipo){
+    ranchStorage.setItem(PERIODO_ATIVO_KEY, tipo);
+    let dadosAgrupados;
+    let label;
+    let totalPeriodo = 0;
+
+    const titulo = document.getElementById("tituloPeixe");
+    const totalEl = document.getElementById("peixeTotal");
+
+    // limpar cores anteriores
+    titulo.className = "";
+    totalEl.className = "";
+
+    if(tipo === "total"){
+    dadosAgrupados = agruparPorMes(); // gráfico mensal faz mais sentido
+    label = "Total Geral";
+
+    totalPeriodo = vendasPeixeDaMoeda().reduce((soma, p) => soma + p.valor, 0);
+
+    titulo.innerText = "TOTAL GERAL";
+    titulo.classList.add("peixe-total");
+    totalEl.classList.add("peixe-total");
+}
+
+    else if(tipo === "dia"){
+    dadosAgrupados = agruparPorDia();
+    label = "Vendas Diárias ($)";
+    totalPeriodo = calcularTotalPorTipo("dia");
+
+    titulo.innerText = "HOJE";
+    titulo.classList.add("peixe-dia");
+    totalEl.classList.add("peixe-dia");
+}
+    else if(tipo === "semana"){
+        dadosAgrupados = agruparPorSemana();
+        label = "Vendas Semanais ($)";
+        totalPeriodo = calcularTotalPorTipo("semana");
+
+        titulo.innerText = "SEMANA";
+        titulo.classList.add("peixe-semana");
+        totalEl.classList.add("peixe-semana");
+    }
+	
+	else if(tipo === "ano"){
+        dadosAgrupados = agruparPorAno();
+        label = "Vendas Anuais ($)";
+        totalPeriodo = calcularTotalPorTipo("ano");
+
+        titulo.innerText = "ANO";
+        titulo.classList.add("peixe-total");
+        totalEl.classList.add("peixe-total");
+}
+	
+    else{
+        dadosAgrupados = agruparPorMes();
+        label = "Vendas Mensais ($)";
+        totalPeriodo = calcularTotalPorTipo("mes");
+
+        titulo.innerText = "MÊS";
+        titulo.classList.add("peixe-mes");
+        totalEl.classList.add("peixe-mes");
+    }
+
+    const moeda = moedaResumoPeixe();
+    label = label.replace("($)", moeda === "pesos" ? "(pesos)" : "($)");
+    if(!label.includes("pesos") && moeda === "pesos") label += " (pesos)";
+    totalEl.innerText = formatarPeixe(totalPeriodo, moeda);
+
+    const labels = Object.keys(dadosAgrupados);
+    const valores = Object.values(dadosAgrupados);
+
+    const containerGrafico = document.getElementById("graficoPeixeContainer");
+    containerGrafico.style.width = tipo === "dia" ? "40%" : "100%";
+    containerGrafico.style.height = tipo === "dia" ? "96px" : "240px";
+
+    if(typeof Chart === "undefined") return;
+    const ctx = document.getElementById("graficoPeixe").getContext("2d");
+
+    if(graficoPeixe){
+        graficoPeixe.destroy();
+    }
+
+    graficoPeixe = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: label,
+                data: valores,
+                backgroundColor: '#9b0000'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: "#eaeaea" } }
+            },
+            scales: {
+                x: { ticks: { color: "#ccc" } },
+                y: { ticks: { color: "#ccc" } }
+            }
+        }
+    });
+}
+
+function atualizarTotaisPeixe(){
+    const hoje = new Date();
+    let totalHoje = 0;
+    let totalSemana = 0;
+    let totalMes = 0;
+
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const diffDias = (hoje - d) / 86400000;
+
+        // Hoje
+        if(d.toLocaleDateString("pt-PT") === hoje.toLocaleDateString("pt-PT")){
+            totalHoje += p.valor;
+        }
+
+        // Últimos 7 dias
+        if(diffDias <= 7){
+            totalSemana += p.valor;
+        }
+
+        // Mês atual
+        if(d.getMonth() === hoje.getMonth() &&
+           d.getFullYear() === hoje.getFullYear()){
+            totalMes += p.valor;
+        }
+    });
+
+    document.getElementById("peixeHoje").innerText =
+        formatarPeixe(totalHoje, moedaResumoPeixe());
+
+    document.getElementById("peixeSemana").innerText =
+        formatarPeixe(totalSemana, moedaResumoPeixe());
+
+    document.getElementById("peixeMes").innerText =
+        formatarPeixe(totalMes, moedaResumoPeixe());
+}
+
+iniciarBancosVendas();
+renderPeixe();
+    const periodoGuardado =
+    ranchStorage.getItem(PERIODO_ATIVO_KEY) || "dia";
+
+    mostrarGrafico(periodoGuardado);
+	renderTransporte();
+
+</script>
+
+<script>
+const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keysRanch=['patrimonio','transporte','dividas_lista','movimentos_bancos_lista','peixe_lista','bancos_periodo_ativo','peixe_periodo_ativo'];
+let ranchData={}, ranchUser=null, ranchClient=null, revision=null, dirty=false, busy=false, ready=false, timer=null, conflict=false;
+const elR=id=>document.getElementById(id);
+const statusR=t=>elR('cloudStatus').textContent=t;
+const cacheKey=()=> 'ranch_cloud_pending_'+ranchUser.id;
+function readLocal(k){try{return localStorage.getItem(k)}catch{return null}}
+function writeLocal(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+function pending(){return writeLocal(cacheKey(),JSON.stringify({data:ranchData,revision,dirty}));}
+const ranchStorage={getItem:k=>ranchData[k]??null,setItem(k,v){v=String(v);if(ranchData[k]===v)return;ranchData[k]=v;if(ready){dirty=true;const ok=pending();statusR(ok?'Alterações guardadas localmente; a sincronizar…':'Alterações em memória; a sincronizar…');clearTimeout(timer);timer=setTimeout(saveR,500);}}};
+function validateR(obj){if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Formato inválido');const out={};for(const k of keysRanch){if(obj[k]==null)continue;if(typeof obj[k]!=='string')throw Error('Formato inválido: '+k);if(k.endsWith('_ativo')){if(!['dia','semana','mes','ano','total'].includes(obj[k]))throw Error('Período inválido');}else{const v=JSON.parse(obj[k]);if(k==='transporte'?(!v||typeof v!=='object'||Array.isArray(v)):!Array.isArray(v))throw Error('Dados inválidos: '+k);}out[k]=obj[k];}return out;}
+async function saveR(){if(!ready||busy||conflict)return false;if(!dirty)return true;busy=true;const snapshot=JSON.stringify(ranchData);const next=new Date(Math.max(Date.now(),revision?Date.parse(revision)+1:0)).toISOString();statusR('A guardar na nuvem…');try{let q;if(revision===null){q=ranchClient.from('patrimonio').insert({user_id:ranchUser.id,dados:JSON.parse(snapshot),atualizado_em:next}).select('atualizado_em');}else{q=ranchClient.from('patrimonio').update({dados:JSON.parse(snapshot),atualizado_em:next}).eq('user_id',ranchUser.id).eq('atualizado_em',revision).select('atualizado_em');}const {data,error}=await q;if(error){if(error.code==='23505')conflict=true;throw error;}if(!data?.length){conflict=true;throw Error('Outro dispositivo alterou os dados.');}revision=data[0].atualizado_em;dirty=JSON.stringify(ranchData)!==snapshot;pending();statusR(dirty?'A sincronizar…':'Dados sincronizados • '+new Date().toLocaleTimeString('pt-PT'));return !dirty;}catch(e){statusR(conflict?'Conflito: exporta uma cópia antes de atualizar da nuvem.':'Não foi possível guardar: '+e.message+' — tenta novamente.');return false;}finally{busy=false;if(dirty&&!conflict&&JSON.stringify(ranchData)!==snapshot){clearTimeout(timer);timer=setTimeout(saveR,500);}}}
+async function openR(user){ranchUser=user;const {data,error}=await ranchClient.from('patrimonio').select('dados,atualizado_em').eq('user_id',user.id).maybeSingle();if(error)throw error;revision=data?.atualizado_em??null;ranchData=validateR(data?.dados??{});let cached;try{cached=JSON.parse(readLocal(cacheKey())||'null')}catch{}if(cached?.dirty){if(cached.revision===revision){ranchData=validateR(cached.data);dirty=true;}else{if(!confirm('Existem alterações locais não sincronizadas e uma versão diferente na nuvem. OK: abrir a versão local em conflito para exportar. Cancelar: não abrir.'))throw Error('Abertura cancelada.');ranchData=validateR(cached.data);dirty=true;conflict=true;}}else if(!data){const old={};for(const k of keysRanch){const v=readLocal(k);if(v!==null)old[k]=v;}if(Object.keys(old).length&&confirm('Importar os dados da versão antiga encontrados neste navegador?')){ranchData=validateR(old);dirty=true;}}
+elR('ranchApp').hidden=false;const script=document.createElement('script');script.textContent=elR('originalApp').textContent;document.body.appendChild(script);ready=true;elR('cloudLogin').hidden=true;elR('cloudBar').hidden=false;statusR(conflict?'Conflito: exporta uma cópia antes de atualizar.':dirty?'A sincronizar…':'Dados carregados da nuvem');if(dirty&&!conflict){pending();saveR();}}
+async function initR(){try{if(!window.supabase)throw Error('Biblioteca Supabase indisponível. Verifica a internet.');ranchClient=supabase.createClient('https://qkcvaooztotrbjbjbmmi.supabase.co','sb_publishable_vSW9mmrf2PSokNPfZISOyg_bGvKQESs');const {data,error}=await ranchClient.auth.getSession();if(error)throw error;if(data.session)await openR(data.session.user);else elR('loginStatus').textContent='Introduz as credenciais criadas no Supabase.';}catch(e){elR('loginStatus').textContent=e.message;}}
+elR('loginForm').onsubmit=async e=>{e.preventDefault();if(!ranchClient||ready)return;const b=e.target.querySelector('button');b.disabled=true;try{elR('loginStatus').textContent='A iniciar sessão…';const {data,error}=await ranchClient.auth.signInWithPassword({email:elR('cloudEmail').value,password:elR('cloudPassword').value});elR('cloudPassword').value='';if(error)throw error;await openR(data.user);}catch(e){elR('loginStatus').textContent=e.message;}finally{b.disabled=false;}};
+elR('cloudSave').onclick=saveR;
+elR('cloudRefresh').onclick=async()=>{if(busy)return;if(dirty&&!confirm('Descartar alterações locais não sincronizadas e carregar a nuvem? Exporta uma cópia primeiro.'))return;dirty=false;pending();location.reload();};
+elR('cloudLogout').onclick=async()=>{if(busy)return;if(dirty&&!(await saveR())&&!confirm('Existem alterações não sincronizadas. Terminar sessão mesmo assim?'))return;const {error}=await ranchClient.auth.signOut();if(error){statusR(error.message);return;}location.reload();};
+elR('cloudExport').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({versao:1,dados:ranchData},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='The-Ranch-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+elR('cloudImport').onclick=()=>elR('cloudFile').click();elR('cloudFile').onchange=async e=>{try{if(busy||conflict)throw Error('Resolve a sincronização primeiro.');const f=e.target.files[0];if(!f)return;const obj=JSON.parse(await f.text());const imported=validateR(obj.dados??obj);if(!confirm('Substituir todos os dados atuais pela cópia importada?'))return;ranchData=imported;dirty=true;pending();if(await saveR())location.reload();else statusR('Importação pendente. Guarda novamente e atualiza da nuvem.');}catch(e){alert(e.message)}finally{e.target.value='';}};
+window.addEventListener('online',()=>{if(dirty)saveR()});window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});initR();
+</script>
+</body>
+</html>
