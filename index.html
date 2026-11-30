@@ -1,65 +1,1327 @@
-<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rhodes Gunparts</title><style>
-:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#30333a;--gold:#c7a66c;--text:#e8e9ed;--muted:#a0a4af}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{text-align:left;padding:30px max(24px,calc((100vw - 1200px)/2));background:#15171b;border-bottom:1px solid var(--line)}h1{font:600 clamp(28px,4vw,40px)/1.2 Georgia,serif;letter-spacing:2px;margin:9px 0;color:var(--gold);text-transform:uppercase}header div{color:var(--muted)}small{font-size:10px;letter-spacing:2.5px;color:var(--muted)}main{max-width:1248px;margin:auto;padding:28px 24px}button,input,select{font:inherit;border:1px solid #393d45;border-radius:6px;padding:10px 13px;background:#121419;color:var(--text);transition:background .15s,border-color .15s}button{cursor:pointer;font-weight:550}button:hover{background:#292c33;border-color:var(--gold)}button.active,.primary{background:var(--gold);color:#171717;border-color:var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}input::placeholder{color:#969ba6}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:24px}.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}.stat{color:var(--muted);font-size:12px;letter-spacing:.5px}.stat strong{display:block;font-size:30px;font-weight:600;letter-spacing:-1px;color:var(--text);margin-top:8px;font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:start}aside.panel{position:sticky;top:20px}h2{font-size:18px;font-weight:600;color:var(--text);margin:0 0 18px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #2b2e35}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;background:#15171b}tbody tr:hover{background:#20232a}td:last-child,th:last-child{text-align:right}input[type=number]{width:82px;text-align:right}#search,#client,#mail{width:100%;margin-bottom:12px}#mail{margin-top:0!important}.scroll{overflow:auto}.primary{font-weight:700;width:100%;margin-top:12px}.primary:hover{background:#dfbf85;color:#171717}footer{text-align:center;color:var(--muted);padding:24px;font-size:11px;letter-spacing:1.5px}.muted{color:var(--muted);font-size:12px}#total{font-size:36px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}#cart{border-bottom:1px solid var(--line);padding-bottom:10px}#msg{color:var(--gold);font-size:13px}#history>button{margin-bottom:14px}#records button{font-size:12px;color:#e3a5a5} @media(max-width:750px){.layout{grid-template-columns:1fr}aside.panel{position:static}main{padding:16px 12px}.panel,.stat{padding:16px}td,th{padding:9px 5px}.stats{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:20px}.stat{padding:12px 8px}}
-.sold-item{display:grid;grid-template-columns:minmax(90px,1fr) minmax(85px,auto) minmax(65px,auto);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.sold-item:last-child{border-bottom:0}.sold-item span{color:var(--muted);white-space:nowrap}.sold-item b{text-align:right;color:var(--gold);white-space:nowrap}#records td{vertical-align:top}#records td:nth-child(5){min-width:285px}.unit-cost{color:#c7a66c;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} #items td:last-child{font-size:.9rem}.report-summary{font-size:24px;color:var(--gold);margin:16px 0}.report-chart{margin:16px 0 24px;max-height:420px;overflow:auto}.chart-row{display:grid;grid-template-columns:100px minmax(80px,1fr) 100px;gap:10px;align-items:center;margin:8px 0}.chart-track{height:20px;background:#252830;border-radius:4px;position:relative}.chart-bar{height:100%;position:absolute;border-radius:3px}.chart-value{text-align:right;font-variant-numeric:tabular-nums}dialog::backdrop{background:#000b}.edit-row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.edit-row label{flex:1;min-width:120px}.edit-row input[type=text]{flex:1;min-width:100px}.recipe-edit{border:1px solid var(--line);padding:12px;margin:10px 0;border-radius:6px}.recipe-edit summary{cursor:pointer}#editorError{color:#e39999}.price-edit{width:105px!important;border-color:#8d754e!important} .price-edit:focus{border-color:var(--gold)!important}[hidden]{display:none!important}.monitor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.monitor-grid .panel{padding:16px}.monitor-number{font-size:26px;color:white}.status-icon{display:inline-block;width:20px;height:20px;vertical-align:middle;margin-right:8px;color:#a0a4af}.status-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8}.status-text{color:white}.delivery-yes td{background:#18382a;color:#a6e5bb}.delivery-no td{background:#352e19;color:#f0d477}#records .delivery-toggle{color:inherit;border-color:currentColor;white-space:nowrap}</style>
-<header><small>Loja de Peças de Rhodes</small><h1>Rhodes Gunparts</h1><div>Gestão comercial · Catálogo e registo de vendas</div></header><section style="padding:16px;max-width:1000px;margin:auto"><h2 class="status-text"><span id="dbIcon" class="status-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><span id="dbLabel">Base de dados por confirmar</span></h2><p class="status-text"><span id="userIcon" class="status-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 11-5m2 4 3 3 5-6"/></svg></span><span id="identity"></span></p><p id="dbStatus" role="status">Inicia sessão para consultar ou registar dados.</p><div id="dbLogin"><label>Email <input id="dbEmail" type="email" autocomplete="username"></label> <label>Palavra-passe <input id="dbPass" type="password" autocomplete="current-password"></label> <button onclick="loginDB()">Entrar</button></div><div id="dbActions" hidden><button type="button" onclick="if(ready&&!busy&&!failed)sendDiscord()">Reenviar Discord</button><button onclick="if(!busy)loadDB().catch(e=>status(e.message))">Atualizar dados</button>  <button onclick="backupDB()">Exportar cópia JSON</button> <button onclick="location.reload()">Sair / recarregar</button></div></section><section id="monitor" hidden style="max-width:1200px;margin:16px auto;padding:0 24px"><h2>Monitorização</h2><div class="monitor-grid"><div class="panel"><h2>Postgres — Supabase</h2><label>Período <select id="monHours"><option value="1">Última hora</option><option value="24">Últimas 24 horas</option></select></label><p>Warnings: <strong class="monitor-number" id="pgWarn">—</strong> · Errors: <strong class="monitor-number" id="pgErr">—</strong></p><p id="pgInfo" class="muted">A confirmar</p><a style="color:var(--gold)" href="https://supabase.com/dashboard/project/nrbjrgclcucedxtkbbuc/editor" target="_blank" rel="noopener">Abrir Supabase</a></div><div class="panel"><h2>Comunicação do website</h2><p>Warnings: <strong class="monitor-number" id="webWarn">0</strong> · Errors: <strong class="monitor-number" id="webErr">0</strong></p><p>Latência: <span id="monLatency">—</span> · Disponibilidade: <span id="monAvail">—</span></p><p id="monLast" class="muted"></p><details><summary>Histórico nesta sessão (últimos 30 eventos)</summary><div id="monHistory"></div></details></div></div><button id="monRefresh">Atualizar indicadores</button></section><main inert><div class="stats" id="stats"></div><nav><button id="empresa" onclick="switchType('empresa')">Empresas</button><button id="civil" onclick="switchType('civil')">Civis</button> <button onclick="$('purchases').scrollIntoView({behavior:'smooth'})">Compra de Material</button><button onclick="$('expenses').scrollIntoView({behavior:'smooth'})">Despesas</button><button onclick="$('grossReport').scrollIntoView({behavior:'smooth'})">Totais Brutos</button><button id="totalNav" hidden onclick="$('totalReport').scrollIntoView({behavior:'smooth'})">Totais</button><button onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})">Histórico</button><button onclick="$('craft').scrollIntoView({behavior:'smooth'})">Craft &amp; Materiais</button></nav><div class="layout"><section class="panel"><h2>Catálogo de artigos</h2><button onclick="openEditor(type)">Editar preços de venda</button><p class="muted">Altera diretamente as caixas de preço. Prime Enter ou sai da caixa para guardar.</p><p class="muted">Custos editáveis e partilhados entre Empresas e Civis. Auto repõe o cálculo por receita.</p><input id="search" placeholder="Pesquisar artigo…" oninput="render()"><div class="scroll"><table><thead><tr><th>Artigo</th><th>Preço</th><th>Qtd.</th><th>Preço de custo / un.</th></tr></thead><tbody id="items"></tbody></table></div></section><aside class="panel"><h2>Nova venda</h2><input id="client" placeholder="Nome do cliente (opcional)"><input id="mail" aria-label="Correio do cliente" placeholder="Correio do cliente (opcional)" style="margin-top:8px"><div id="cart"></div><details open><summary>Materiais da venda</summary><div id="saleMaterials"></div></details><p>Total da venda</p><div id="total">$0.00</div><p>Custo total de produção: <strong id="saleCost">$0.00</strong></p><p>Total bruto: <strong id="saleGross">$0.00</strong></p><p id="costWarning" class="muted" role="status"></p><button class="primary" onclick="save()">Registar venda RP</button><button style="width:100%;margin-top:8px" onclick="qty={};render()">Limpar seleção</button><p class="muted">Registo fictício de roleplay. Dados guardados na base de dados online.</p><div id="msg" role="status"></div></aside></div> <section id="purchases" style="margin-top:24px"><h2>Despesas · Compra de Material</h2><div class="layout"><section class="panel"><h2>Catálogo de materiais</h2><button onclick="openEditor('buy')">Editar preços de compra</button><p class="muted">Altera diretamente as caixas de preço. Prime Enter ou sai da caixa para guardar.</p><input id="buySearch" style="width:100%" placeholder="Pesquisar material…" oninput="renderBuy()"><div class="scroll"><table><thead><tr><th>Material</th><th>Preço</th><th>Qtd.</th></tr></thead><tbody id="buyItems"></tbody><tbody id="freeBuy"></tbody></table></div></section><aside class="panel"><h2>Nova compra</h2><input id="supplier" style="width:100%;margin-bottom:10px" placeholder="Nome do funcionário"><input id="supplierMail" style="width:100%" placeholder="Correio do fornecedor"><div id="buyCart"></div><p>Total da despesa</p><div id="buyTotal" style="font-size:32px;color:var(--gold)">$0.00</div><button class="primary" onclick="saveBuy()">Registar compra</button><button style="width:100%;margin-top:8px" onclick="buyQty={};clearFreeBuy();renderBuy()">Limpar seleção</button><p id="buyMsg" role="status"></p></aside></div></section><section class="panel" id="expenses" style="margin-top:18px"><h2>Despesas · Histórico de compras</h2><label>Período <select id="expensePeriod" onchange="financialReports()"><option value="all">Todos os registos</option><option value="day">Hoje</option><option value="week">Esta semana</option><option value="month">Este mês</option></select></label><div id="expenseSummary" class="report-summary"></div><div id="expenseChart" class="report-chart"></div><button onclick="exportBuy()">Exportar compras CSV</button><div class="scroll"><table><thead><tr><th>Data</th><th>Funcionário</th><th>Correio</th><th>Materiais comprados · Qtd. × preço · Subtotal</th><th>Total</th><th></th></tr></thead><tbody id="buyRecords"></tbody></table></div></section><section class="panel" id="grossReport" style="margin-top:18px"><h2>Totais Brutos · Vendas</h2><p class="muted">Apenas o resultado bruto de cada venda. Custos indisponíveis não entram nos totais.</p><label>Período <select id="grossPeriod" onchange="financialReports()"><option value="all">Todos os registos</option><option value="day">Hoje</option><option value="week">Esta semana</option><option value="month">Este mês</option></select></label><div id="grossSummary" class="report-summary"></div><div id="grossChart" class="report-chart"></div><div class="scroll"><table><thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Total bruto</th></tr></thead><tbody id="grossRows"></tbody></table></div></section><section class="panel" id="totalReport" hidden style="margin-top:18px"><h2>Totais financeiros</h2><label>Período <select id="totalPeriod" onchange="totalReports()"><option value="all">Todos os registos</option><option value="day">Hoje</option><option value="week">Esta semana</option><option value="month">Este mês</option></select></label><div class="stats" id="totalCards" style="margin-top:16px"></div><p class="muted">Resultado solicitado = bruto das vendas menos despesas de compra. O bruto já desconta custos de produção; este indicador não é lucro contabilístico nem saldo de caixa.</p><div id="totalNote" class="muted" role="status"></div><h2>Lista de totais</h2><div class="scroll"><table><thead><tr><th>Indicador</th><th>Valor (USD)</th></tr></thead><tbody id="totalRows"></tbody></table></div><h2 style="margin-top:24px">Gráfico financeiro</h2><div id="totalChart" class="report-chart"></div></section><section class="panel" id="history" style="margin-top:18px"><h2>Livro de vendas</h2><p class="muted">Totais brutos = vendas menos custo de produção (manual ou automático). Registos antigos usam custos estimados atuais; novos registos guardam o custo no momento da venda. Se faltar um custo, o total bruto fica indisponível.</p><button onclick="exportCSV()">Exportar CSV</button><div class="scroll"><table><thead><tr><th>Data</th><th>Cliente</th><th>Correio</th><th>Tipo</th><th>Artigos vendidos · Qtd. × preço · Subtotal</th><th>Total</th><th>Custo total</th><th>Total bruto</th><th>Estado de entrega</th><th></th></tr></thead><tbody id="records"></tbody></table></div></section><section class="panel" id="craft" style="margin-top:18px"><h2>Craft &amp; Materiais</h2><p class="muted">Receitas fictícias do RedM RP. Quantidades por craft, sem decomposição de materiais intermédios.</p><button onclick="openEditor('craft')">Gerir itens e receitas de craft</button> <button onclick="copyCraft()">Copiar seleção da venda</button> <button onclick="craftQty={};renderCraft()">Limpar craft</button><div class="layout" style="margin-top:16px"><div class="scroll"><table><thead><tr><th>Artigo</th><th>Materiais por craft</th><th>Crafts</th><th>Materiais necessários</th></tr></thead><tbody id="craftRows"></tbody></table></div><div><h2>Total de materiais</h2><div id="craftTotals"></div><p>Custo total de craft: <strong id="craftCost">$0.00</strong></p></div></div><p class="muted">Pregos Caixa é uma receita separada: o rendimento por caixa não foi indicado. Artigos sem receita não são calculados.</p></section><dialog id="editor" class="panel" style="width:min(720px,94vw);max-height:85vh;color:var(--text);overflow:auto"><h2 id="editorTitle"></h2><p class="muted">Alterações aplicadas apenas ao guardar. Valores em dólares.</p><form id="editorForm"><div id="editorRows"></div><p id="editorError" role="status"></p><button class="primary" type="submit">Guardar alterações</button><button type="button" onclick="$('editor').close()">Cancelar</button></form></dialog><section id="recyclePanel" class="panel" hidden><h2>Reciclagem e histórico de eliminações</h2><p>Exclusivo do administrador. Restaurar não reenvia mensagens Discord.</p><div class="scroll"><table><thead><tr><th>Registo</th><th>Eliminado em / por (UID)</th><th>Motivo</th><th>Restauro</th></tr></thead><tbody id="recycleRows"></tbody></table></div></section></main><footer>©Carniceiro Todos os direitos Reservados feito para: RHODES GUNPARTS · </footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const keys=['rhodes-rp-v1','rhodes-rp-purchases-v1','rhodes-rp-config-v1'];
-const cache={}; let clientDB, revision=0, ready=false, busy=false, failed=false;
-const store={getItem:k=>cache[k]??null,setItem(k,v){if(!ready||failed||busy)throw Error('Base de dados indisponível');cache[k]=v; syncDB();}};
-function payload(){return Object.fromEntries(keys.map(k=>[k,cache[k]?JSON.parse(cache[k]):null]));}
-function applyRole(){const admin=canDelete;for(const id of ["stats","expenses","grossReport","totalReport","history","craft","saleMaterials"])document.getElementById(id).hidden=!admin;document.querySelectorAll("button[onclick]").forEach(b=>{if(/openEditor|importDB|backupDB|Reenviar|expenses|grossReport|totalReport|history|craft/.test(b.getAttribute("onclick"))||b.textContent.includes("Reenviar Discord"))b.hidden=!admin;});document.getElementById("supplier").value=employeeName;document.getElementById("supplier").readOnly=true;document.getElementById("identity").textContent=employeeName+" · "+(admin?"Administrador":"Funcionário");}
-function status(t){document.getElementById('dbStatus').textContent=t;}
-function lock(on){document.querySelector('main').inert=on;}
-let discordEvent=null; let canDelete=false; let employeeName="", staffCosts={};
-async function loadRecycle(){const p=await clientDB.rpc('rhodes_can_delete');if(p.error)throw p.error;canDelete=p.data===true;document.getElementById('recyclePanel').hidden=!canDelete;if(!canDelete)return;const q=await clientDB.from('rhodes_recycle').select('*').order('id',{ascending:false});if(q.error)throw q.error;document.getElementById('recycleRows').innerHTML=q.data.map(r=>`<tr><td>${esc(r.record.type||'compra')} · ${esc(r.record.client)} · ${money(r.record.total)}</td><td>${esc(new Date(r.deleted_at).toLocaleString('pt-PT'))}<br>${esc(r.deleted_by)}</td><td>${esc(r.reason)}</td><td>${r.restored_at?esc(new Date(r.restored_at).toLocaleString('pt-PT'))+' · '+esc(r.restored_by):`<button onclick="recycleAction(null,null,${Number(r.id)})">Restaurar</button>`}</td></tr>`).join('');}
-async function recycleAction(bucket,id,restore=null){if(!canDelete||busy||failed||!ready)return;const reason=restore?null:prompt('Motivo da eliminação (obrigatório):');if(!restore&&!reason?.trim())return;if(!confirm(restore?'Restaurar este registo?':'Mover este registo para a reciclagem?'))return;busy=true;lock(true);try{const q=await clientDB.rpc('rhodes_recycle_action',{expected:revision,bucket,record_id:id,reason,restore_id:restore});if(q.error)throw q.error;await loadDB();status('Histórico atualizado online.');if(!restore)await sendDiscord();}catch(e){status(e.message); }finally{busy=false;lock(failed);}}
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
 
-async function sendDiscord(){try{const {data,error:sessionError}=await clientDB.auth.getSession();if(sessionError||!data.session)throw Error("Sessão indisponível");const response=await fetch("https://nrbjrgclcucedxtkbbuc.supabase.co/functions/v1/rhodes-discord",{method:"POST",headers:{Authorization:"Bearer "+data.session.access_token,apikey:"sb_publishable_U8cKWyxb4UvDphPzG7mqVw_S1exerE7","Content-Type":"application/json"},body:"{}"});const result=await response.json().catch(()=>({}));if(!response.ok)throw Error("HTTP "+response.status+" · "+(result.error||result.message||"Edge Function"));status("Guardado online · Discord: "+result.sent+" enviado(s), "+result.pending+" pendente(s)"+(result.errors?.length?" · "+result.errors.join("; "):""));}catch(e){status("Dados guardados · Discord: "+e.message+" · Usa Reenviar Discord.");}}
-async function syncDB(){const event=discordEvent;discordEvent=null;busy=true;lock(true);status('A guardar online…');try{const {data,error}=event?await clientDB.rpc('rhodes_register',{expected:revision,kind:event.kind,event_id:event.id,customer:event.record.client,mail:event.record.mail,items:event.record.lines.map(({n,q,p,free})=>free?{n,q,p,free:true}:{n,q})}):await clientDB.rpc('rhodes_config_save',{expected:revision,config:payload()[keys[2]]});if(error)throw error;revision=data;status('Guardado online · revisão '+revision);if(event){await loadDB();await sendDiscord();}}catch(e){failed=true;status('NÃO GUARDADO: '+e.message+' — recarrega e confirma se o registo existe antes de repetir.');}finally{busy=false;lock(failed);}}
-async function loadDB(){const {data,error}=await clientDB.rpc('rhodes_view');if(error)throw error;revision=data.revision;employeeName=data.name||"";canDelete=data.admin;applyRole();for(const k of keys){if(data.body[k]!=null)cache[k]=JSON.stringify(data.body[k]);else delete cache[k];}sales=JSON.parse(cache[keys[0]]||'[]');purchases=JSON.parse(cache[keys[1]]||'[]');const cfg=JSON.parse(cache[keys[2]]||'null');staffCosts=cfg?.costs||{};if(cfg){for(const t of ['empresa','civil'])replaceObject(catalog[t],cfg.catalog[t]);replaceObject(buyCatalog,cfg.buy);replaceObject(recipes,cfg.recipes);}replaceObject(manualCosts,cfg?.manualCosts||{});await loadRecycle();ready=true;failed=false;lock(false);render();renderCraft();renderBuy();status('Ligado · revisão '+revision);}
-async function loginDB(){try{const url='https://nrbjrgclcucedxtkbbuc.supabase.co',key='sb_publishable_U8cKWyxb4UvDphPzG7mqVw_S1exerE7';clientDB=supabase.createClient(url,key,{auth:{persistSession:false},global:{fetch:monitorFetch}});const {error}=await clientDB.auth.signInWithPassword({email:document.getElementById('dbEmail').value,password:document.getElementById('dbPass').value});if(error)throw error;await loadDB();document.getElementById('dbPass').value='';document.getElementById('dbLogin').hidden=true;document.getElementById('dbActions').hidden=false;}catch(e){status(e.message);}}
-function backupDB(){if(!canDelete&&!failed)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}));a.download='rhodes-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-async function importDB(){return;if(!ready||busy||failed)return;try{if(revision!==0)throw Error('Importação apenas numa base vazia');const old=Object.fromEntries(keys.map(k=>[k,JSON.parse(localStorage.getItem(k)||'null')]));if(!old[keys[0]]&&!old[keys[1]]&&!old[keys[2]])throw Error('Nenhum registo V15 encontrado neste navegador/origem');if(!confirm('Importar registos locais para a base partilhada?'))return;for(const k of keys)if(old[k]!=null)cache[k]=JSON.stringify(old[k]);await syncDB();if(!failed)await loadDB();}catch(e){status(e.message);}}
-</script><script>
-const catalog={empresa:{'Spring':60,'Cylinder':40,'Barrel':85,'Gear':350,'Lever':65,'Bolt':380,'Trigger':180,'Hammer':175,'Coronha':140,'Cartucho':2,'Pólvora':2,'Pregos':1.5,'Dinamite':570,'C. Refinado':.5,'Foguetes':4,'Ferradura':25,'Chave Bocas':10,'Faca Talhante':.5,'Tesoura Tosquia':6,'Borrachas':75,'Frascos':1.25,'Vidro':1,'Polvora Negra':2.5,'Caixa Vazia':3},civil:{'Spring':65,'Cylinder':45,'Barrel':90,'Gear':355,'Lever':70,'Bolt':385,'Trigger':185,'Hammer':180,'Pregos':1.5,'Dinamite':705,'C. Refinado':.6,'Apito':12,'Foguetes':5,'Ferradura':25,'Chave Bocas':10,'Faca Talhante':.6,'Tesoura Tosquia':6,'Vidro':1.2,'Frascos':1.25,'Borrachas':80,'Livrete Carroça':.75,'Outros':1,'Caixa Vazia':3}};let type='empresa',qty={},sales=[];try{sales=JSON.parse(store.getItem('rhodes-rp-v1')||'[]')}catch{};const $=id=>document.getElementById(id),money=n=>'$'+n.toFixed(2),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function switchType(t){if(t!==type&&Object.values(qty).some(Boolean)&&!confirm('Mudar de tabela e limpar a seleção atual?'))return;type=t;qty={};render()}function lines(){return Object.entries(catalog[type]).filter(([n])=>qty[n]>0).map(([n,p])=>({n,p,q:qty[n]}))}function calcCost(entries,info=costInfo){let cents=0;for(const [n,q] of entries){if(!q)continue;const v=info(n).value;if(v===null)return null;cents+=Math.round(v*100)*q}return cents/100}function fmtCost(v){return v===null?"Indisponível":money(v)}function saleCost(s){return Object.hasOwn(s,"cost")?s.cost:calcCost(s.lines.map(l=>[l.n,l.q]))}function gross(s){const c=saleCost(s);return c===null?null:Math.round((s.total-c)*100)/100}function grossPeriod(list){return list.some(s=>gross(s)===null)?null:list.reduce((a,s)=>a+gross(s),0)}function updateCraftCost(){$("craftCost").textContent=fmtCost(calcCost(Object.entries(craftQty),recipeCostInfo))}function sum(){return lines().reduce((s,l)=>s+l.p*l.q,0)}function update(){ $('cart').innerHTML=lines().map(l=>`<p>${esc(l.n)} × ${l.q} — ${money(l.p*l.q)}</p>`).join('')||'<p class="muted">Seleciona as quantidades no catálogo.</p>';$('total').textContent=money(sum());const c=calcCost(lines().map(l=>[l.n,l.q]));const known=lines().filter(l=>costInfo(l.n).value!==null),missing=lines().filter(l=>costInfo(l.n).value===null);const knownCost=calcCost(known.map(l=>[l.n,l.q]));const knownRevenue=known.reduce((a,l)=>a+l.p*l.q,0);$('saleCost').textContent=c===null?money(knownCost)+' (parcial)':fmtCost(c);$('saleGross').textContent=c===null?money(knownRevenue-knownCost)+' (parcial)':fmtCost(sum()-c);$('costWarning').textContent=missing.length?'Custo e bruto completos indisponíveis. Artigos sem custo: '+missing.map(l=>l.n+' ('+costInfo(l.n).note+')').join('; '):'';$('saleMaterials').innerHTML=materialSummary(lines().map(l=>[l.n,l.q]))}function render(){for(const t of Object.keys(catalog))$(t).classList.toggle('active',t===type);$('items').innerHTML='';for(const [n,p] of Object.entries(catalog[type])){if(!n.toLowerCase().includes($('search').value.toLowerCase()))continue;const tr=document.createElement('tr');tr.innerHTML=`<td>${esc(n)}</td><td><input class="price-edit" type="number" min="0" step="0.01" aria-label="Preço de ${esc(n)}" value="${p.toFixed(2)}"></td><td><input type="number" min="0" max="100000" step="1" aria-label="Quantidade de ${esc(n)}" value="${qty[n]||0}"></td><td class="unit-cost" title="${esc(costInfo(n).note)}">${costInput(n)}</td>`;tr.querySelector('.price-edit').onchange=e=>editPrice(catalog[type],n,e.target);bindCost(tr,n);tr.querySelectorAll('input')[1].oninput=e=>{qty[n]=Math.max(0,Math.min(100000,Math.floor(Number(e.target.value)||0)));update()};if(!canDelete)tr.querySelectorAll('.price-edit,.cost-reset').forEach(e=>e.disabled=true);$('items').append(tr)}update();historyRender()}function persist(){try{store.setItem('rhodes-rp-v1',JSON.stringify(sales));return true}catch{$('msg').textContent='Não foi possível guardar no navegador. Exporta o CSV.';return false}}function save(){if(!lines().length){$('msg').textContent='Seleciona pelo menos um artigo.';return}sales.unshift({id:Date.now(),date:new Date().toISOString(),client:$('client').value.trim()||'Anónimo',mail:$('mail').value.trim(),type,lines:lines().map(l=>({...l,cost:costInfo(l.n).value})),total:sum(),cost:calcCost(lines().map(l=>[l.n,l.q]))});discordEvent={kind:type,id:sales[0].id,record:sales[0]};const ok=persist();qty={};$('client').value='';$('mail').value='';render();if(ok)$('msg').textContent='Venda submetida; confirma o estado online.'}function removeSale(id){recycleAction('rhodes-rp-v1',id)}async function toggleDelivery(id,delivered){if(!canDelete||!ready||busy||failed)return;busy=true;lock(true);try{const {error}=await clientDB.rpc('rhodes_set_delivery',{expected:revision,sale_id:id,delivered});if(error)throw error;await loadDB();status('Estado de entrega atualizado online.');if(delivered)await sendDiscord();}catch(e){status('Não foi possível confirmar o estado de entrega: '+e.message+' — atualiza os dados.');}finally{busy=false;lock(failed);}}
-function historyRender(){if(!canDelete)return;const now=new Date(),day=new Date(now.getFullYear(),now.getMonth(),now.getDate()),week=new Date(day);week.setDate(day.getDate()-(day.getDay()+6)%7);const month=new Date(now.getFullYear(),now.getMonth(),1);$('stats').innerHTML=[['Hoje',day],['Esta semana',week],['Este mês',month]].map(([label,start])=>`<div class="stat">${label}<strong>${money(sales.filter(s=>new Date(s.date)>=start).reduce((a,s)=>a+s.total,0))}</strong><div>Totais brutos: ${fmtCost(grossPeriod(sales.filter(s=>new Date(s.date)>=start)))}</div><div>Despesas: ${money(purchases.filter(s=>new Date(s.date)>=start).reduce((a,s)=>a+s.total,0))}</div><div>Saldo: ${money(sales.filter(s=>new Date(s.date)>=start).reduce((a,s)=>a+s.total,0)-purchases.filter(s=>new Date(s.date)>=start).reduce((a,s)=>a+s.total,0))}</div></div>`).join('');$('records').innerHTML=sales.map(s=>`<tr class="${s.delivered===true?'delivery-yes':'delivery-no'}"><td>${esc(new Date(s.date).toLocaleString('pt-PT'))}</td><td>${esc(s.client)}<br><small>Funcionário: ${esc(s.employee_name||'Não identificado')}</small></td><td>${esc(s.mail||"—")}</td><td>${s.type==='empresa'?'Empresa':'Civil'}</td><td>${s.lines.map(l=>`<div class="sold-item"><strong>${esc(l.n)}</strong><span>${l.q} × ${money(l.p)}</span><b>${money(l.q*l.p)}</b></div>`).join('')}</td><td>${money(s.total)}</td><td>${fmtCost(saleCost(s))}${Object.hasOwn(s,"cost")?"":" <small>(estimado)</small>"}</td><td>${fmtCost(gross(s))}</td><td><button class="delivery-toggle" onclick="toggleDelivery(${Number(s.id)},${s.delivered!==true})">${s.delivered===true?'Entregue':'Não entregue'}</button></td><td>${canDelete?`<button onclick="removeSale(${Number(s.id)})">Eliminar</button>`:"—"}</td></tr>`).join('')||'<tr><td colspan="10">Ainda não existem vendas.</td></tr>'}function exportCSV(){if(!canDelete)return;const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const rows=[['Data','Cliente','Correio','Tipo','Artigos','Total USD','Custo total USD','Total bruto USD','Base de custo'],...sales.map(s=>[s.date,s.client,s.mail||'',s.type,s.lines.map(l=>l.n+' x '+l.q).join('; '),s.total.toFixed(2),saleCost(s)===null?"Indisponível":saleCost(s).toFixed(2),gross(s)===null?"Indisponível":gross(s).toFixed(2),Object.hasOwn(s,"cost")?"Registado":"Estimado"])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='rhodes-vendas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}const recipes={"Spring": {"P. Ouro": 5, "Barro": 10, "Pedra": 25}, "Cylinder": {"Ferro": 5, "Carvão": 10, "Pedra": 10}, "Barrel": {"Barro": 5, "Carvão": 5, "Borracha": 1}, "Trigger": {"Ferro": 2, "Pedra": 15, "B. de Cobre": 1}, "Lever": {"P. Ouro": 5, "Barro": 10, "Pedra": 25}, "Coronha": {"Cobre": 10, "Borracha": 1, "M. Trab.": 2}, "Hammer": {"Ferro": 2, "Pedra": 15, "B. de Cobre": 1}, "Gear": {"Ferro": 2, "Barro": 5, "B. Bauxita": 1, "B. Ouro": 1}, "Bolt": {"Ferro": 2, "Barro": 5, "B. Bauxita": 1, "B. Ouro": 1}, "Cartucho": {"Chumbo": 20, "Zinco": 20, "Bauxita": 10}, "Pólvora": {"Carvão": 20, "Enxofre": 8}, "Pregos Caixa": {"Ferro": 125, "Resina": 2, "Cortiça": 2}, "Dinamite": {"Cobre": 25, "Carvão": 25, "Enxofre": 25}, "C. Refinado": {"Carvão": 15}, "Foguetes": {"Carvão": 1, "Enxofre": 1, "Palitos Mad.": 1}, "Ferradura": {"Ferro": 25, "Bauxita": 25, "Pregos": 25}, "Chave Bocas": {"Bauxita": 5, "Zinco": 2, "Chumbo": 2}, "Faca Talhante": {"Ferro": 1, "Madeira": 1}, "Tesoura Tosquia": {"Ferro": 5, "Pele Normal": 5}, "Frascos": {"Vidro": 5, "Cortiça": 1, "Corda": 1}, "Vidro": {"Sílica": 25}, "Polvora Negra": {"Carvão": 20, "Enxofre": 8, "Silvita": 1}};let craftQty={};
-function materialSummary(entries){const totals={},missing=[];for(const [n,q] of entries){if(!q)continue;if(!Object.hasOwn(recipes,n)){missing.push(n);continue}for(const [m,v] of Object.entries(recipes[n]))totals[m]=(totals[m]||0)+v*q}return (Object.keys(totals).length?'<table><tbody>'+Object.entries(totals).sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(([m,v])=>`<tr><td>${esc(m)}</td><td>${v}</td></tr>`).join('')+'</tbody></table>':'<p class="muted">Sem materiais calculados.</p>')+(missing.length?'<p class="muted">Sem receita ou rendimento definido: '+missing.map(esc).join(', ')+'</p>':'')}
-function recipeText(n,q){return Object.entries(recipes[n]).map(([m,v])=>`${esc(m)}: ${v*q}`).join('<br>')}
-function renderCraft(){ $('craftRows').innerHTML='';for(const n of Object.keys(recipes)){const tr=document.createElement('tr');tr.innerHTML=`<td>${esc(n)}</td><td>${recipeText(n,1)}</td><td><input type="number" min="0" max="100000" step="1" value="${craftQty[n]||0}" aria-label="Crafts de ${esc(n)}"></td><td>${recipeText(n,craftQty[n]||0)}</td>`;tr.querySelector('input').oninput=e=>{craftQty[n]=Math.max(0,Math.min(100000,Math.floor(Number(e.target.value)||0)));tr.lastElementChild.innerHTML=recipeText(n,craftQty[n]);$('craftTotals').innerHTML=materialSummary(Object.entries(craftQty));updateCraftCost()};$('craftRows').append(tr)}$('craftTotals').innerHTML=materialSummary(Object.entries(craftQty));updateCraftCost()}
-function copyCraft(){craftQty=Object.fromEntries(lines().map(l=>[l.n,l.q]));renderCraft()}
-const buyCatalog={"Pepita Ouro": 9, "Moeda Ouro": 3, "Ferro": 4, "Cobre": 4, "Enxofre": 5, "Barro": 0.4, "Pedra": 0.4, "Carvao": 0.4, "Bauxita": 0.4, "Saco Barro": 20, "Saco Carvão": 20, "Saco Bauxita": 20, "Saco Pedra": 20, "Peles NÃO": 1, "S. de Madeira NÃO": 70, "Madeira NÃO": 1.2, "M. Trabalhada NÃO": 6, "Tábua NÃO": 1.5, "Cortiça NÃO": 0.2, "B. de Ouro NÀO": 202.5, "B. de Ferro NÃO": 102.5, "B. de Cobre NÃO": 102.5, "B. de Bauxita NÃO": 36.5, "Saco de Silica": 20, "Borracha NÃO": 65, "Saco Ferro": 100, "Saco Cobre": 200, "Saco Enxofre": 125, "Saco Pepitas Ouro": 225, "Saco Silvita": 20, "Silvita": 0.4, "Corda Simples": 3, "Chumbo": 0.75, "Saco de Chumbo": 37.5, "Zinco": 0.75, "Saco de Zinco": 37.5, "Prata": 0.75, "Saco Prata": 37.5, "Outros": 0};
-let buyQty={}, purchases=[];try{purchases=JSON.parse(store.getItem('rhodes-rp-purchases-v1')||'[]')}catch{};
-function freeBuyLines(strict=false){const rows=[];for(let i=0;i<3;i++){const a=$('freeN'+i),b=$('freeQ'+i),c=$('freeP'+i);const n=a.value.trim(),q=b.valueAsNumber,p=c.valueAsNumber;if(!a.value&&!b.value&&!c.value)continue;if(!n||n.length>120||!Number.isInteger(q)||q<1||q>100000||!Number.isFinite(p)||p<0||p>1000000||!c.validity.valid){if(strict)throw Error('Preenche corretamente a compra livre '+(i+1));continue}rows.push({n,q,p:Math.round(p*100)/100,free:true})}return rows}function clearFreeBuy(){for(let i=0;i<3;i++)for(const k of ['N','Q','P'])$('free'+k+i).value=''}function buyLines(){return Object.entries(buyCatalog).filter(([n])=>buyQty[n]>0).map(([n,p])=>({n,p,q:buyQty[n]})).concat(freeBuyLines())}
-function buySum(){return buyLines().reduce((a,l)=>a+Math.round(l.p*100)*l.q,0)/100}
-function updateBuy(){ $('buyCart').innerHTML=buyLines().map(l=>`<p>${esc(l.n)} × ${l.q} — ${money(l.p*l.q)}</p>`).join('')||'<p class="muted">Seleciona os materiais.</p>';$('buyTotal').textContent=money(buySum())}
-function placeFreeBuy(){const body=$('freeBuy');if(!body.children.length){for(let i=0;i<3;i++){const tr=document.createElement('tr');tr.innerHTML=`<td><input id="freeN${i}" type="text" maxlength="120" placeholder="Material livre ${i+1}" aria-label="Material livre ${i+1}" style="width:100%;min-width:120px"></td><td><input id="freeP${i}" type="number" min="0" max="1000000" step="0.01" placeholder="Valor un." aria-label="Preço livre ${i+1}"></td><td><input id="freeQ${i}" type="number" min="1" max="100000" step="1" placeholder="Qtd." aria-label="Quantidade livre ${i+1}"></td>`;tr.querySelectorAll('input').forEach(el=>el.addEventListener('input',updateBuy));body.append(tr)}}const rows=[...$('buyItems').rows];const anchor=rows.find(r=>r.cells[0].textContent==='S. de Madeira NÃO');if(anchor){const tail=document.createElement('tbody');tail.id='buyTail';let next=anchor.nextElementSibling;while(next){const after=next.nextElementSibling;tail.append(next);next=after}body.after(tail)}}
-function renderBuy(){ $('buyTail')?.remove();$('buyItems').innerHTML='';for(const [n,p] of Object.entries(buyCatalog)){if(!n.toLowerCase().includes($('buySearch').value.toLowerCase()))continue;const tr=document.createElement('tr');tr.innerHTML=`<td>${esc(n)}</td><td><input class="price-edit" type="number" min="0" step="0.01" aria-label="Preço de ${esc(n)}" value="${p.toFixed(2)}"></td><td><input type="number" min="0" max="100000" step="1" value="${buyQty[n]||0}" aria-label="Quantidade de ${esc(n)}"></td>`;tr.querySelector('.price-edit').onchange=e=>editPrice(buyCatalog,n,e.target);tr.querySelectorAll('input')[1].oninput=e=>{buyQty[n]=Math.max(0,Math.min(100000,Math.floor(Number(e.target.value)||0)));updateBuy()};if(!canDelete)tr.querySelectorAll('.price-edit').forEach(e=>e.disabled=true);$('buyItems').append(tr)}placeFreeBuy();updateBuy();buyHistory()}
-function persistBuy(next){try{store.setItem('rhodes-rp-purchases-v1',JSON.stringify(next));purchases=next;return true}catch{$('buyMsg').textContent='Não foi possível guardar a compra.';return false}}
-function saveBuy(){try{freeBuyLines(true)}catch(e){$('buyMsg').textContent=e.message;return}if(!buyLines().length){$('buyMsg').textContent='Seleciona pelo menos um material.';return}const id=Date.now();const record={id,date:new Date().toISOString(),client:employeeName,mail:$('supplierMail').value.trim(),lines:buyLines(),total:buySum()};discordEvent={kind:'compra',id,record};if(!persistBuy([record,...purchases]))return;buyQty={};clearFreeBuy();$('supplier').value=employeeName;$('supplierMail').value='';renderBuy();$('buyMsg').textContent='Compra submetida; confirma o estado online.'}
-function removeBuy(id){recycleAction('rhodes-rp-purchases-v1',id)}
-function buyHistory(){if(!canDelete)return; $('buyRecords').innerHTML=purchases.map(s=>`<tr><td>${esc(new Date(s.date).toLocaleString('pt-PT'))}</td><td>${esc(s.client)}<br><small>Funcionário: ${esc(s.employee_name||'Não identificado')}</small></td><td>${esc(s.mail||'—')}</td><td>${s.lines.map(l=>`<div class="sold-item"><strong>${esc(l.n)}</strong><span>${l.q} × ${money(l.p)}</span><b>${money(l.q*l.p)}</b></div>`).join('')}</td><td>${money(s.total)}</td><td>${canDelete?`<button onclick="removeBuy(${Number(s.id)})">Eliminar</button>`:"—"}</td></tr>`).join('')||'<tr><td colspan="6">Ainda não existem compras.</td></tr>';historyRender()}
-function exportBuy(){if(!canDelete)return;const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';const rows=[['Data','Funcionário','Correio','Material','Quantidade','Preço unitário USD','Subtotal USD','Total compra USD'],...purchases.flatMap(s=>s.lines.map(l=>[s.date,s.client,s.mail,l.n,l.q,l.p.toFixed(2),(l.p*l.q).toFixed(2),s.total.toFixed(2)]))];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='rhodes-compras.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-const costAliases={"P. Ouro":"Pepita Ouro","Carvão":"Carvao","Borracha":"Borracha NÃO","B. de Cobre":"B. de Cobre NÃO","M. Trab.":"M. Trabalhada NÃO","B. Bauxita":"B. de Bauxita NÃO","B. Ouro":"B. de Ouro NÀO","Madeira":"Madeira NÃO","Pele Normal":"Peles NÃO","Cortiça":"Cortiça NÃO","Corda":"Corda Simples"};
-function costInfo(n){if(!canDelete)return {value:staffCosts[n]??null,note:"Custo definido pelo administrador"};if(Object.hasOwn(manualCosts,n))return {value:manualCosts[n],note:"Custo manual partilhado"};return recipeCostInfo(n)}function recipeCostInfo(n){const recipe=recipes[n];if(!recipe)return {value:null,note:'Sem receita ou rendimento definido'};let cents=0;const missing=[];for(const [m,q] of Object.entries(recipe)){const key=costAliases[m]||m;if(/^saco\b/i.test(key)||!Object.hasOwn(buyCatalog,key)){missing.push(m);continue}cents+=Math.round(buyCatalog[key]*100)*q;}return missing.length?{value:null,note:'Falta preço unitário: '+missing.join(', ')}:{value:cents/100,note:'Custo teórico por craft RP; preços do catálogo de compras'};}
-function reportFilter(rows,key){const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate());const p=$(key+'Period').value;if(p==='all')return rows;if(p==='week')start.setDate(start.getDate()-(start.getDay()+6)%7);if(p==='month')start.setDate(1);return rows.filter(r=>new Date(r.date)>=start&&new Date(r.date)<=now)}
-function reportChart(id,rows,value,color){const grouped={};for(const r of rows){const v=value(r);if(v===null||!Number.isFinite(v))continue;const d=new Date(r.date);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');grouped[k]=(grouped[k]||0)+v}const entries=Object.entries(grouped).sort();const max=Math.max(1,...entries.map(e=>Math.abs(e[1])));const neg=entries.some(e=>e[1]<0),base=neg?50:0,scale=neg?50:100;$(id).innerHTML='<p class="muted">Gráfico de totais por dia (USD)</p>'+ (entries.map(([d,v])=>`<div class="chart-row"><span>${d.split('-').reverse().join('/')}</span><div class="chart-track"><div class="chart-bar" style="left:${v<0?base-Math.abs(v)/max*scale:base}%;width:${Math.abs(v)/max*scale}%;background:${v<0?'#d77b7b':color}"></div></div><span class="chart-value">${money(v)}</span></div>`).join('')||'<p class="muted">Sem dados disponíveis.</p>')}
-function financialReports(){if(!canDelete)return;const e=reportFilter(purchases,'expense'),g=reportFilter(sales,'gross');const known=g.filter(r=>gross(r)!==null);$('expenseSummary').textContent=money(e.reduce((a,r)=>a+r.total,0))+' · '+e.length+' compras';$('grossSummary').textContent=money(known.reduce((a,r)=>a+gross(r),0))+' · '+known.length+' vendas com custo conhecido'+(g.length>known.length?' · '+(g.length-known.length)+' indisponíveis':'');reportChart('expenseChart',e,r=>r.total,'#d77b7b');reportChart('grossChart',g,gross,'#75c99a');$('grossRows').innerHTML=g.map(r=>`<tr><td>${esc(new Date(r.date).toLocaleString('pt-PT'))}</td><td>${esc(r.client)}<br><small>Funcionário: ${esc(r.employee_name||'Não identificado')}</small></td><td>${r.type==='empresa'?'Empresa':'Civil'}</td><td>${fmtCost(gross(r))}</td></tr>`).join('')||'<tr><td colspan="4">Sem vendas.</td></tr>';$('buyRecords').innerHTML=e.map(r=>`<tr><td>${esc(new Date(r.date).toLocaleString('pt-PT'))}</td><td>${esc(r.client)}<br><small>Funcionário: ${esc(r.employee_name||'Não identificado')}</small></td><td>${esc(r.mail||'—')}</td><td>${r.lines.map(l=>`<div class="sold-item"><strong>${esc(l.n)}</strong><span>${l.q} × ${money(l.p)}</span><b>${money(l.q*l.p)}</b></div>`).join('')}</td><td>${money(r.total)}</td><td>${canDelete?`<button onclick="removeBuy(${Number(r.id)})">Eliminar</button>`:"—"}</td></tr>`).join('')||'<tr><td colspan="6">Sem compras.</td></tr>'}
+<title>Património The Ranch</title>
+<style>
+body { background:#0f0f0f; color:#eaeaea; font-family:'Cinzel', serif; padding:20px; margin:0; }
+h1 { text-align:center; margin-bottom:20px; font-size:26px; color:#ca0000; }
+table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+th, td { border:1px solid #2c2c2c; padding:8px; text-align:center; vertical-align:top; }
+th { background:#1c1c1c; font-size:14px; }
+td { background:#141414; font-size:14px; }
+input, select { width:70%; padding:4px; background:#1e1e1e; border:1px solid #444; color:#fff; text-align:center; border-radius:4px; }
+input:focus, select:focus { outline:none; border-color:#eb0b0b; }
+button { padding:4px 6px; margin:2px; border:none; border-radius:4px; cursor:pointer; font-weight:bold; transition:0.2s; }
+button.add { background:#014704; color:#000; }
+button.add:hover { background:#00bd00; }
+button.remove { background:#5e0000; color:#fff; }
+button.remove:hover { background:#f80808; }
+button.clear { background:#8b1e1e; color:#fff; margin-top:10px; }
+button.clear:hover { background:#c33; }
 
-const configKey='rhodes-rp-config-v1';let editMode;const manualCosts=Object.create(null);
-function replaceObject(target,source){for(const k of Object.keys(target))delete target[k];Object.assign(target,source)}
-try{const cfg=JSON.parse(store.getItem(configKey)||'null');staffCosts=cfg?.costs||{};if(cfg){for(const t of ['empresa','civil'])if(cfg.catalog?.[t])replaceObject(catalog[t],cfg.catalog[t]);if(cfg.buy)replaceObject(buyCatalog,cfg.buy);if(cfg.recipes)replaceObject(recipes,cfg.recipes)}}catch(e){console.warn('Configuração não carregada',e)}
-function materialRow(parent,m='',q=1){const row=document.createElement('div');row.className='edit-row';row.innerHTML='<input type="text" required placeholder="Material RP" aria-label="Material" value="'+esc(m)+'"><input type="number" required min="1" step="1" aria-label="Quantidade" value="'+q+'"><button type="button">Remover</button>';row.lastElementChild.onclick=()=>row.remove();parent.append(row)}
-function recipeEditorRow(root,n='',recipe={}){const d=document.createElement('details');d.className='recipe-edit';d.open=!n;const title=document.createElement('summary');title.textContent=n||'Novo item de craft';d.append(title);const label=document.createElement('label');label.textContent='Nome do item';const name=document.createElement('input');name.className='recipe-name';name.required=true;name.value=n;name.placeholder='Nome do item de craft';name.oninput=()=>title.textContent=name.value.trim()||'Novo item de craft';label.append(name);d.append(label);const rows=document.createElement('div');rows.className='material-rows';d.append(rows);for(const [m,q] of Object.entries(recipe))materialRow(rows,m,q);if(!n)materialRow(rows);const add=document.createElement('button');add.type='button';add.textContent='Adicionar material';add.onclick=()=>materialRow(rows);d.append(add);const del=document.createElement('button');del.type='button';del.textContent='Remover item de craft';del.onclick=()=>{if(confirm('Remover esta receita? A alteração só será guardada ao confirmar.'))d.remove()};d.append(del);root.append(d)}
-function openEditor(mode){if(!canDelete)return;editMode=mode;const root=$('editorRows');root.replaceChildren();$('editorError').textContent='';$('editorTitle').textContent=({empresa:'Preços de venda · Empresas',civil:'Preços de venda · Civis',buy:'Preços de compra',craft:'Receitas de craft RP'})[mode];if(mode==='craft'){const add=document.createElement('button');add.type='button';add.textContent='+ Adicionar item de craft';add.onclick=()=>recipeEditorRow(root);root.append(add);for(const [n,recipe] of Object.entries(recipes))recipeEditorRow(root,n,recipe)}else{for(const [n,p] of Object.entries(mode==='buy'?buyCatalog:catalog[mode])){const row=document.createElement('div');row.className='edit-row';row.dataset.name=n;row.innerHTML='<label>'+esc(n)+'</label><input type="number" min="0" step="0.01" required aria-label="Preço de '+esc(n)+'" value="'+p.toFixed(2)+'">';root.append(row)}}$('editor').showModal()}
-$('editorForm').onsubmit=e=>{e.preventDefault();const next=Object.create(null);try{if(editMode==='craft'){for(const d of $('editorRows').querySelectorAll('.recipe-edit')){const item=d.querySelector('.recipe-name').value.trim();if(!item||Object.hasOwn(next,item)||['__proto__','constructor','prototype'].includes(item))throw Error('Nome de craft inválido ou duplicado: '+item);const r=Object.create(null);for(const row of d.querySelectorAll('.material-rows .edit-row')){const [m,q]=row.querySelectorAll('input');const name=m.value.trim();if(!name||!Number.isSafeInteger(+q.value)||+q.value<1||Object.hasOwn(r,name)||['__proto__','constructor','prototype'].includes(name))throw Error('Verifica materiais, quantidades e duplicados em '+item);r[name]=+q.value}if(!Object.keys(r).length)throw Error('A receita de '+item+' precisa de materiais.');next[item]=r}}else{for(const row of $('editorRows').children){const v=row.querySelector('input').valueAsNumber;if(!Number.isFinite(v)||v<0)throw Error('Preço inválido');next[row.dataset.name]=v}}const cfg={catalog:{...catalog},buy:buyCatalog,recipes,manualCosts};if(editMode==='craft')cfg.recipes=next;else if(editMode==='buy')cfg.buy=next;else cfg.catalog[editMode]=next;store.setItem(configKey,JSON.stringify(cfg));replaceObject(editMode==='craft'?recipes:editMode==='buy'?buyCatalog:catalog[editMode],next);if(editMode==='craft')craftQty={};$('editor').close();render();renderCraft();renderBuy()}catch(err){$('editorError').textContent='Não foi possível guardar: '+err.message}};
+.progress-container {
+    margin-top:4px;
+    background:#2a1c0d;
+    border:1px solid #5a3e1b;
+    height:10px;
+    border-radius:5px;
+    position:relative;
+}
+.progress-container:hover .tooltiptext { visibility:visible; opacity:1; }
 
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('price-edit')){e.preventDefault();e.target.blur()}});function costInput(n){const c=costInfo(n);return `<input class="price-edit cost-edit" type="number" min="0" step="0.01" aria-label="Custo unitário de ${esc(n)}" placeholder="Indisponível" value="${c.value===null?'':c.value.toFixed(2)}"><button type="button" class="cost-reset" title="Voltar ao custo automático" ${Object.hasOwn(manualCosts,n)?'':'disabled'}>Auto</button>`}function bindCost(tr,n){tr.querySelector('.cost-edit').onchange=e=>editCost(n,e.target);tr.querySelector('.cost-reset').onclick=()=>editCost(n,null)}function editCost(n,input){if(!canDelete)return;const old=Object.hasOwn(manualCosts,n)?manualCosts[n]:undefined;const v=input?.valueAsNumber;if(input&&input.value!==''&&(!Number.isFinite(v)||v<0)){render();return}if(!input||input.value==='')delete manualCosts[n];else manualCosts[n]=Math.round(v*100)/100;try{store.setItem(configKey,JSON.stringify({catalog,buy:buyCatalog,recipes,manualCosts}));$('msg').textContent='Custo atualizado; consulta o estado da gravação online.'}catch(e){if(old===undefined)delete manualCosts[n];else manualCosts[n]=old;$('msg').textContent=e.message}render()}function editPrice(target,n,input){if(!canDelete)return;const v=input.valueAsNumber;if(!Number.isFinite(v)||v<0){input.value=target[n].toFixed(2);return}target[n]=Math.round(v*100)/100;input.value=target[n].toFixed(2);try{store.setItem(configKey,JSON.stringify({catalog,buy:buyCatalog,recipes,manualCosts}));$('msg').textContent='Preço atualizado e guardado.'}catch(e){$('msg').textContent='Preço atualizado nesta sessão; armazenamento indisponível.'}for(const tr of $('items').rows){const name=tr.cells[0].textContent;const c=costInfo(name);tr.cells[3].innerHTML=costInput(name);tr.cells[3].title=c.note;bindCost(tr,name)}update();updateBuy();updateCraftCost();historyRender()}
-function totalReports(){if(!canDelete)return;const ss=reportFilter(sales,'total'),pp=reportFilter(purchases,'total');const a=grossPeriod(ss.filter(r=>r.type==='empresa')),b=grossPeriod(ss.filter(r=>r.type==='civil')),g=grossPeriod(ss),d=pp.reduce((v,r)=>v+r.total,0),net=g===null?null:Math.round((g-d)*100)/100;const rows=[['Bruto · Empresas',a,'#c7a66c'],['Bruto · Civis',b,'#8fabc9'],['Total bruto geral',g,'#c7a66c'],['Despesas',d,'#d77b7b'],['Resultado final',net,net!==null&&net<0?'#d77b7b':'#75c99a']];$('totalCards').innerHTML=rows.map(([n,v,c])=>`<div class="stat">${n}<strong style="color:${c}">${fmtCost(v)}</strong></div>`).join('');$('totalRows').innerHTML=rows.map(([n,v,c])=>`<tr><td>${n}</td><td style="color:${c}">${fmtCost(v)}</td></tr>`).join('');const missing=ss.filter(r=>gross(r)===null).length;$('totalNote').textContent=ss.length+' vendas · '+pp.length+' compras'+(missing?' · '+missing+' vendas sem custo completo; os totais afetados ficam indisponíveis.':'');const max=Math.max(1,...rows.map(r=>Math.abs(r[1]??0))),neg=rows.some(r=>r[1]!==null&&r[1]<0),base=neg?50:0,scale=neg?50:100;$('totalChart').innerHTML=rows.map(([n,v,c])=>`<div class="chart-row" style="grid-template-columns:minmax(85px,145px) minmax(40px,1fr) minmax(75px,110px)"><span>${n}</span><div class="chart-track">${v===null?'':`<div class="chart-bar" style="left:${v<0?base-Math.abs(v)/max*scale:base}%;width:${Math.abs(v)/max*scale}%;background:${c}"></div>`}</div><span class="chart-value">${fmtCost(v)}</span></div>`).join('');}
-const originalHistoryRender=historyRender;historyRender=function(){originalHistoryRender();financialReports();totalReports()};render();renderCraft();renderBuy();</script><script>
-let mw=0,me=0,checks=0,passed=0,events=[],probeBusy=false,pgBusy=false,pgAt=0;
-function monEvent(level,label){if(level==='warning')mw++;else me++;events.unshift(new Date().toLocaleTimeString('pt-PT')+' · '+level+' · '+label);events=events.slice(0,30);$('webWarn').textContent=mw;$('webErr').textContent=me;$('monHistory').replaceChildren(...events.map(e=>{const p=document.createElement('p');p.textContent=e;return p}));}
-async function monitorFetch(input,init){const path=new URL(typeof input==='string'?input:input.url).pathname;try{const r=await fetch(input,init);if(!r.ok)monEvent('error',path+' HTTP '+r.status);else if(r.headers.has('warning'))monEvent('warning',path+' · cabeçalho Warning');return r}catch(e){monEvent('error',path+' · falha de rede');throw e}}
-async function probe(){if(!ready||probeBusy||busy)return;probeBusy=true;const start=performance.now();try{const r=await clientDB.rpc('rhodes_can_delete');if(r.error)throw r.error;passed++;$('dbIcon').style.color='#4ade80';$('dbLabel').textContent='Base de dados online';$('monLatency').textContent=Math.round(performance.now()-start)+' ms';if(r.data!==canDelete){lock(true);$('dbLabel').textContent='Permissões alteradas · recarrega';$('monitor').hidden=true;ready=false;return;}}catch(e){$('dbIcon').style.color='#ef4444';$('dbLabel').textContent='Base de dados indisponível';$('monLatency').textContent='—';}finally{checks++;$('monAvail').textContent=Math.round(100*passed/checks)+'%';$('monLast').textContent='Última verificação: '+new Date().toLocaleString('pt-PT')+' · Nesta sessão';probeBusy=false}}
-async function pgRefresh(){if(!ready||!canDelete||pgBusy)return;pgBusy=true;pgAt=Date.now();$('pgInfo').textContent='A consultar…';try{const {data,error}=await clientDB.functions.invoke('rhodes-monitor',{body:{hours:Number($('monHours').value)}});if(error||!data||!Number.isSafeInteger(data.warnings)||!Number.isSafeInteger(data.errors))throw Error('Consulta indisponível');$('pgWarn').textContent=data.warnings;$('pgErr').textContent=data.errors;$('pgInfo').textContent='Logs Postgres · '+new Date(data.end).toLocaleString('pt-PT');}catch(e){$('pgWarn').textContent=$('pgErr').textContent='—';$('pgInfo').textContent='Indisponível · confirma instalação e token';}finally{pgBusy=false}}
-const oldApplyRole=applyRole;applyRole=function(){oldApplyRole();$('userIcon').style.color='#4ade80';$('monitor').hidden=!canDelete;};const oldLoadDB=loadDB;loadDB=async function(){await oldLoadDB();$('dbIcon').style.color='#4ade80';$('dbLabel').textContent='Base de dados online';if(canDelete&&Date.now()-pgAt>300000)void pgRefresh();};$('monRefresh').onclick=()=>{void probe();void pgRefresh()};$('monHours').onchange=pgRefresh;setInterval(probe,30000);setInterval(()=>{if(canDelete)void pgRefresh()},300000);
-</script></html>
+.progress {
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#b15000,#be0000);
+    border-radius:5px;
+    transition:width 0.5s ease;
+}
+
+.progress-text {
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    font-size:10px;
+    color:#fff;
+    font-weight:bold;
+    text-shadow:1px 1px 2px #000;
+}
+
+.tooltiptext {
+    visibility:hidden;
+    width:200px;
+    background:#222;
+    color:#fff;
+    text-align:left;
+    border-radius:6px;
+    padding:5px;
+    position:absolute;
+    z-index:10;
+    top:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:12px;
+    white-space:pre-line;
+    opacity:0;
+    transition:opacity 0.3s;
+}
+
+.resumo { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; }
+.box { background:#1a1a1a; border:1px solid #333; padding:15px; text-align:center; border-radius:8px; }
+.box span { display:block; font-size:20px; margin-top:5px; color:#9b0000; }
+
+#metadados {
+    position:fixed;
+    bottom:0;
+    left:0;
+    font-size:12px;
+    color:#f77e7e;
+    opacity:0.2;
+    pointer-events:none;
+    user-select:none;
+    z-index:-1;
+    padding:5px;
+}
+/* CORES TOTAL PEIXE POR PERÍODO */
+.peixe-dia {
+    color: #00c853;
+    text-shadow: 0 0 8px rgba(0,200,83,0.6);
+}
+
+.peixe-semana {
+    color: #2979ff;
+    text-shadow: 0 0 8px rgba(41,121,255,0.6);
+}
+
+.peixe-mes {
+    color: #aa00ff;
+    text-shadow: 0 0 8px rgba(170,0,255,0.6);
+}
+
+.peixe-total {
+    color: #ffd600; /* dourado */
+    text-shadow: 0 0 8px rgba(255,214,0,0.6);
+}
+</style>
+</head>
+<body>
+<section id="cloudLogin" class="box" style="max-width:440px;margin:25px auto">
+<h1>Património The Ranch</h1><form id="loginForm"><p><input id="cloudEmail" type="email" placeholder="Email" autocomplete="username" required></p><p><input id="cloudPassword" type="password" placeholder="Palavra-passe" autocomplete="current-password" required></p><button class="add" type="submit">Iniciar sessão</button></form><p id="loginStatus" role="status">A verificar sessão…</p></section>
+<section id="cloudBar" class="box" hidden><span id="cloudStatus" role="status" style="font-size:14px;color:#e5c06a"></span><button id="cloudSave">Guardar agora</button><button id="cloudRefresh">Atualizar da nuvem</button><button id="cloudExport">Exportar cópia JSON</button><button id="cloudImport">Importar JSON</button><input id="cloudFile" type="file" accept=".json,application/json" hidden><button id="cloudLogout">Terminar sessão</button></section>
+<main id="ranchApp" hidden>
+
+<h1>Patrimonio The Ranch</h1>
+
+<table>
+<thead>
+<tr>
+<th>Banco</th>
+<th>Dinheiro</th>
+<th>Cofre de Valores</th>
+</tr>
+</thead>
+<tbody id="bancos"></tbody>
+</table>
+
+<button class="clear" onclick="limparTudo()">Limpar Tudo</button>
+
+<div class="resumo">
+<div class="box">Dinheiro Total<span id="dinheiroTotal">0 $</span></div>
+<div class="box">Pesos Totais<span id="pesosTotal" style="color:#e5c06a">0 pesos</span></div>
+<div class="box">Itens Totais<span id="ouroTotal">0</span></div>
+<div class="box">Valor dos Itens<span id="valorOuro">0 $</span></div>
+<div class="box">Património Total<span id="patrimonio">0 $</span></div>
+</div>  <!-- FECHO DA RESUMO -->
+
+<div class="box">
+    <strong>Transporte</strong>
+
+    <div style="margin-top:8px;">
+        <button class="add" onclick="selecionarTransporte('carroca')">Carroças</button>
+        <button class="add" onclick="selecionarTransporte('barco')">Barcos</button>
+    </div>
+
+    <div id="painelTransporte" style="margin-top:10px;"></div>
+</div>
+
+<div class="box" style="opacity:0.6;">
+    Dividas a Cobrar
+    <span id="dividaTotal">0 $</span>
+
+    <div style="margin-top:8px;">
+        <input type="text" id="dividaNome" placeholder="Nome"
+       style="width:30%; background:#111; color:#fff; border:1px solid #444;">
+<input type="text" id="dividaCorreio" placeholder="Correio"
+       style="width:30%; background:#111; color:#fff; border:1px solid #444;">
+<input type="number" id="dividaValorInput" placeholder="Valor"
+       style="width:30%; background:#111; color:#f77; border:1px solid #444;">
+<button class="add" onclick="addDivida()">+</button>
+
+    </div>
+
+    <div id="listaDividas" style="margin-top:8px; font-size:12px;"></div>
+</div>
+</div>
+
+<div class="box" style="opacity:0.6;">
+    <span id="tituloPeixe">TOTAL PEIXE VENDIDO</span>
+    <span id="peixeTotal">0 $</span>
+	
+	<div style="font-size:12px; margin-top:6px; color:#aaa;">
+    Hoje: <strong id="peixeHoje">0 $</strong><br>
+    Semana: <strong id="peixeSemana">0 $</strong><br>
+    Mês: <strong id="peixeMes">0 $</strong>
+</div>
+
+<div style="margin-top:8px; font-size:12px; color:#aaa;">Consultar vendas em:
+    <select id="peixeMoedaResumo" onchange="atualizarVistaPeixe()" style="width:160px;">
+        <option value="dolar">Dólares ($)</option>
+        <option value="pesos">Pesos mexicanos</option>
+    </select>
+</div>
+
+<div style="margin-top:10px;">
+    <button class="add" onclick="mostrarGrafico('dia')">Diário</button>
+    <button class="add" onclick="mostrarGrafico('semana')">Semanal</button>
+    <button class="add" onclick="mostrarGrafico('mes')">Mensal</button>
+	<button class="add" onclick="mostrarGrafico('ano')">Anual</button>
+    <button class="add" onclick="mostrarGrafico('total')">TOTAL</button>
+</div>
+
+<div id="graficoPeixeContainer" style="width:100%; height:240px; margin:10px auto 0; position:relative;">
+    <canvas id="graficoPeixe"></canvas>
+</div>
+
+    <div style="margin-top:8px;">
+<input type="text" id="peixeNome" placeholder="VENDAS"
+style="width:25%; background:#111; color:#fff; border:1px solid #444;">
+
+<input type="number" id="peixeQuantidade" placeholder="Qtd"
+style="width:15%; background:#111; color:#fff; border:1px solid #444;">
+
+<input type="number" id="peixeValorInput" placeholder="Valor"
+style="width:20%; background:#111; color:#7fdaff; border:1px solid #444;">
+
+<select id="peixeMoeda" style="width:18%; background:#111; color:#e5c06a; border:1px solid #444;" aria-label="Moeda da venda de peixe">
+<option value="dolar">Dólares ($)</option>
+<option value="pesos">Pesos</option>
+</select>
+
+<input type="date" id="peixeData"
+style="width:25%; background:#111; color:#fff; border:1px solid #444;">
+
+<button class="add" onclick="addPeixe()">+</button>
+    </div>
+
+    <!-- Movimentos bancários na secção de vendas -->
+    <div style="margin-top:14px; padding:10px; border:1px solid #444; border-radius:6px;">
+        <strong style="color:#e5c06a;">Movimentos dos Bancos</strong>
+        <div style="margin-top:8px;">
+            <select id="vendaBanco" style="width:45%;"></select>
+            <select id="vendaMoeda" style="width:20%;"></select>
+            <input type="number" id="vendaBancoValor" min="0" step="any" placeholder="Valor" style="width:25%;">
+            <button class="add" onclick="movimentarBancoVenda('deposito')">Depositar</button>
+            <button class="remove" onclick="movimentarBancoVenda('levantamento')">Levantar</button>
+        </div>
+        <div id="vendaBancoSaldo" style="margin-top:7px; font-size:12px; color:#e5c06a;"></div>
+        <div id="vendaProgressoDolares" style="margin-top:9px;">
+            <div id="vendaTextoDolares" style="font-size:11px; color:#ddd;"></div>
+            <div class="progress-container"><div class="progress" id="vendaBarraDolares"></div><div class="progress-text" id="vendaPercentDolares">0%</div></div>
+        </div>
+        <div id="vendaProgressoPesos" style="margin-top:9px; display:none;">
+            <div id="vendaTextoPesos" style="font-size:11px; color:#e5c06a;"></div>
+            <div class="progress-container"><div class="progress" id="vendaBarraPesos" style="background:linear-gradient(90deg,#8b6914,#e5c06a)"></div><div class="progress-text" id="vendaPercentPesos">0%</div></div>
+        </div>
+
+        <div style="margin-top:14px; border-top:1px solid #444; padding-top:10px;">
+            <span id="tituloResumoBancos">RESUMO BANCÁRIO</span>
+            <div style="font-size:13px; margin-top:6px;">
+                <strong style="color:#00c853;">Depósitos: <b id="resumoDepositos">0</b></strong><br>
+                <strong style="color:#ff7777;">Levantamentos: <b id="resumoLevantamentos">0</b></strong><br>
+                <strong style="color:#e5c06a;">Movimento líquido: <b id="resumoLiquido">0</b></strong>
+            </div>
+            <div style="margin-top:8px;">
+                <select id="resumoBancoFiltro" style="width:45%;" onchange="mostrarGraficoBancos()"></select>
+                <select id="resumoBancoMoeda" style="width:25%;" onchange="mostrarGraficoBancos()"><option value="dinheiro">Dólares ($)</option><option value="pesos">Pesos</option></select>
+            </div>
+            <div style="margin-top:10px;">
+                <button class="add" onclick="mostrarGraficoBancos('dia')">Diário</button>
+                <button class="add" onclick="mostrarGraficoBancos('semana')">Semanal</button>
+                <button class="add" onclick="mostrarGraficoBancos('mes')">Mensal</button>
+                <button class="add" onclick="mostrarGraficoBancos('ano')">Anual</button>
+                <button class="add" onclick="mostrarGraficoBancos('total')">TOTAL</button>
+            </div>
+            <div style="width:100%; height:240px; margin:10px auto 0; position:relative;"><canvas id="graficoBancos"></canvas></div>
+        </div>
+    </div>
+    <div id="listaPeixe" style="margin-top:8px; font-size:12px;"></div>
+    <div id="listaMovimentosBancos" style="margin-top:10px; font-size:12px;"></div>
+</div>
+
+</main>
+<script type="text/plain" id="originalApp">
+
+const BANCOS = [
+  {nome:"Armadillo", limite:100000},
+  {nome:"Annesburg", limite:100000},
+  {nome:"Blackwater", limite:160000},
+  {nome:"Saint Denis Casino", limite:100000},
+  {nome:"Guarma", limite:500000},
+  {nome:"Rhodes", limite:100000},
+  {nome:"Saint Denis", limite:100000},
+  {nome:"Strawberry", limite:100000},
+  {nome:"Tumbleweed", limite:100000},
+  {nome:"Valentine", limite:100000},
+  {nome:"Van Horn", limite:100000},
+  {nome:"Chuparosa", limite:1000000},
+  {nome:"Nordheim", limite:100000},
+  {nome:"Las Hermanas", limite:100000},
+  {nome:"Casa Madruga", limite:100000},
+  {nome:"Torquemada", limite:100000}
+];
+
+const BANCOS_PESOS = new Set(["Chuparosa", "Las Hermanas", "Casa Madruga", "Torquemada"]);
+const LIMITE_COFRE = 1000; // Barras, Ruby e Moedas
+const ITENS = {
+    barras:{nome:"Barras de Ouro", valor:250},
+    ruby:{nome:"Ruby", valor:1000},
+    moedas:{nome:"Moedas de Ouro", valor:3},
+    titulos:{nome:"Titulos do Tesouro", valor:900},
+    acoes:{nome:"Acoes da Bolsa", valor:1000}
+};
+
+// Preserva os dados existentes e acrescenta os novos bancos sem apagar saldos.
+const bancosOriginais = [
+  "Armadillo", "Annesburg", "Blackwater", "Saint Denis Casino", "Guarma",
+  "Mexico", "Rhodes", "Saint Denis", "Strawberry", "Tumbleweed",
+  "Valentine", "Van Horn"
+];
+const criarBancoVazio = () => ({
+  dinheiro: 0,
+  pesos: 0,
+  itens: {barras:0, ruby:0, moedas:0, titulos:0, acoes:0}
+});
+const dadosGuardados = JSON.parse(ranchStorage.getItem("patrimonio") || "null");
+// A ordem antiga incluía Mexico. Mantemos a correspondência dos restantes
+// bancos ao carregar os saldos já guardados, mesmo depois de o remover.
+const ordemAnterior = [
+  "Armadillo", "Annesburg", "Blackwater", "Saint Denis Casino", "Guarma",
+  "Mexico", "Rhodes", "Saint Denis", "Strawberry", "Tumbleweed",
+  "Valentine", "Van Horn", "Chuparosa", "Nordheim", "Las Hermanas",
+  "Casa Madruga", "Torquemada"
+];
+const ordemGuardada = Array.isArray(dadosGuardados) && dadosGuardados.length === ordemAnterior.length
+  ? ordemAnterior
+  : BANCOS.map(b => b.nome);
+let dados = BANCOS.map(b => {
+  const indice = ordemGuardada.indexOf(b.nome);
+  const anterior = Array.isArray(dadosGuardados) && indice >= 0 ? dadosGuardados[indice] : null;
+  return anterior && typeof anterior === "object"
+    ? { ...criarBancoVazio(), ...anterior, itens: {...criarBancoVazio().itens, ...(anterior.itens || {})} }
+    : criarBancoVazio();
+});
+// Corrigir bancos antigos sem Ruby
+dados.forEach(b => {
+    b.pesos = Math.max(0, Number(b.pesos) || 0);
+    b.itens.barras  = b.itens.barras  || 0;
+    b.itens.ruby    = b.itens.ruby    || 0;
+    b.itens.moedas  = b.itens.moedas  || 0;
+    b.itens.titulos = b.itens.titulos || 0;
+    b.itens.acoes   = b.itens.acoes   || 0;
+});
+
+const tbody = document.getElementById("bancos");
+
+BANCOS.forEach((b,i)=>{
+    tbody.innerHTML += `
+    <tr>
+    <td>${escapeHtml(b.nome)}</td>
+    <td>
+        <div id="sd${i}">0 $</div>
+        <input type="number" id="din${i}" placeholder="Valor">
+        <button class="add" onclick="alterarDinheiro(${i},1)">+</button>
+        <button class="remove" onclick="alterarDinheiro(${i},-1)">−</button>
+        <div class="progress-container">
+            <div class="progress" id="pd${i}"></div>
+            <div class="progress-text" id="tpd${i}">0%</div>
+        </div>
+        ${BANCOS_PESOS.has(b.nome) ? `
+        <div style="margin-top:12px; padding-top:8px; border-top:1px solid #554422; color:#e5c06a;">Pesos mexicanos</div>
+        <div id="sp${i}" style="color:#e5c06a; margin:5px 0;">0 pesos</div>
+        <input type="number" min="0" step="any" id="pes${i}" placeholder="Valor em pesos">
+        <button class="add" onclick="alterarPesos(${i},1)">+</button>
+        <button class="remove" onclick="alterarPesos(${i},-1)">−</button>
+        <div class="progress-container"><div class="progress" id="pp${i}" style="background:linear-gradient(90deg,#8b6914,#e5c06a)"></div><div class="progress-text" id="tpp${i}">0%</div></div>
+        ` : ''}
+    </td>
+    <td>
+        <select id="tipo${i}">
+    <option value="barras">Barras de Ouro</option>
+    <option value="ruby">Ruby</option>
+    <option value="moedas">Moedas de Ouro</option>
+    <option value="titulos">Titulos do Tesouro</option>
+    <option value="acoes">Acoes da Bolsa</option>
+        </select>
+        <input type="number" id="ouro${i}" placeholder="Qtd">
+        <button class="add" onclick="alterarItem(${i},1)">+</button>
+        <button class="remove" onclick="alterarItem(${i},-1)">−</button>
+        <div style="font-size:11px; margin-top:9px; color:#e5c06a;">Barras de Ouro, Ruby e Moedas — 1.000 slots</div>
+        <div class="progress-container">
+            <div class="progress" id="po${i}"></div>
+            <div class="tooltiptext" id="tooltip${i}"></div>
+            <div class="progress-text" id="tpo${i}">0%</div>
+        </div>
+		<div style="font-size:11px; margin-top:9px; color:#8ac6ff;">Ações da Bolsa — Ilimitado</div>
+        <!-- Barra de progresso para AÇÕES -->
+        <div class="progress-container" style="margin-top:6px;">
+        <div class="progress" id="pa${i}" style="background:linear-gradient(90deg,#005d99,#31aaff)"></div>
+        <div class="progress-text" id="tpa${i}">Ações</div>
+</div>
+
+<div style="font-size:11px; margin-top:9px; color:#b6e9b6;">Títulos do Tesouro — ilimitados</div>
+        <!-- Barra de progresso para TÍTULOS DO TESOURO -->
+        <div class="progress-container" style="margin-top:6px;">
+        <div class="progress" id="pt${i}" style="background:linear-gradient(90deg,#146b31,#37c970)"></div>
+        <div class="progress-text" id="tpt${i}">Títulos</div>
+</div>
+
+    </td>
+    </tr>`;
+});
+
+function alterarDinheiro(i,op){
+    const v = Number(document.getElementById("din"+i).value)||0;
+    if(!v) return;
+    dados[i].dinheiro=Math.min(Math.max(dados[i].dinheiro+v*op,0),BANCOS[i].limite);
+    document.getElementById("din"+i).value='';
+    salvar(); atualizar();
+}
+
+function alterarPesos(i,op){
+    if(!BANCOS_PESOS.has(BANCOS[i].nome)) return;
+    const input = document.getElementById("pes"+i);
+    const valor = Number(input.value);
+    if(!Number.isFinite(valor) || valor <= 0) return;
+    dados[i].pesos = Math.min(Math.max((dados[i].pesos || 0) + valor * op, 0), BANCOS[i].limite);
+    input.value = '';
+    salvar(); atualizar();
+}
+
+function alterarItem(i,op){
+    const tipo = document.getElementById("tipo"+i).value;
+    const input = document.getElementById("ouro"+i);
+    const v = Number(input.value);
+    if(!Number.isSafeInteger(v) || v <= 0) return;
+
+    const atual = dados[i].itens[tipo];
+    if(op > 0){
+        if(tipo === "titulos" || tipo === "acoes"){
+            dados[i].itens[tipo] += v;
+        } else {
+            const ocupado = dados[i].itens.barras + dados[i].itens.ruby + dados[i].itens.moedas;
+            const livres = Math.max(0, LIMITE_COFRE - ocupado);
+            dados[i].itens[tipo] += Math.min(v, livres);
+        }
+    } else {
+        dados[i].itens[tipo] = Math.max(0, atual - v);
+    }
+    input.value = '';
+    salvar(); atualizar();
+}
+
+(function(){
+    const sigBase64 = "TkRjdXN0b21z"; 
+    const sig = atob(sigBase64);
+    const el = document.createElement("div");
+    el.id="metadados";
+    el.innerText=sig;
+    document.body.appendChild(el);
+})();
+
+function atualizar(){
+    let totalDin=0, totalPesos=0, totalItens=0, totalValor=0;
+    dados.forEach((b,i)=>{
+        totalDin+=b.dinheiro;
+        if(BANCOS_PESOS.has(BANCOS[i].nome)){
+            totalPesos += b.pesos || 0;
+            document.getElementById("sp"+i).innerText = b.pesos.toLocaleString("pt-PT") + " pesos";
+            atualizarBarra("pp"+i,"tpp"+i,b.pesos,BANCOS[i].limite);
+        }
+        document.getElementById("sd"+i).innerText=b.dinheiro.toLocaleString()+" $";
+        atualizarBarra("pd"+i,"tpd"+i,b.dinheiro,BANCOS[i].limite);
+
+        const totalCofre = Object.values(b.itens).reduce((a,b)=>a+b,0);
+        const ocupadoCofre = b.itens.barras + b.itens.ruby + b.itens.moedas;
+        const slotsLivres = Math.max(0, LIMITE_COFRE - ocupadoCofre);
+
+        // Ações ilimitadas: barra independente sem percentagem de capacidade.
+        document.getElementById("pa"+i).style.width = b.itens.acoes > 0 ? "100%" : "0%";
+        document.getElementById("tpa"+i).innerText = "Ações: " + b.itens.acoes.toLocaleString("pt-PT") + " (∞)";
+
+        // Títulos são ilimitados: a barra indica existência, sem percentagem de capacidade.
+        document.getElementById("pt"+i).style.width = b.itens.titulos > 0 ? "100%" : "0%";
+        document.getElementById("tpt"+i).innerText = "Títulos: " + b.itens.titulos.toLocaleString("pt-PT") + " (∞)";
+
+        const percCofre = Math.min(ocupadoCofre / LIMITE_COFRE * 100, 100);
+        document.getElementById("po"+i).style.width = percCofre + "%";
+        document.getElementById("tpo"+i).innerText = "Cofre: " + ocupadoCofre.toLocaleString("pt-PT") + " / " + LIMITE_COFRE;
+
+        document.getElementById("tooltip"+i).innerText =
+`Barras de Ouro: ${b.itens.barras}
+Ruby: ${b.itens.ruby}
+Moedas de Ouro: ${b.itens.moedas}
+Slots Livres (Barras/Ruby/Moedas): ${slotsLivres} / ${LIMITE_COFRE}
+Ações da Bolsa: ${b.itens.acoes} (ilimitadas)
+Títulos do Tesouro: ${b.itens.titulos} (ilimitados)`;
+
+        totalItens+=totalCofre;
+        totalValor+=
+    b.itens.barras*ITENS.barras.valor +
+    b.itens.ruby*ITENS.ruby.valor +
+    b.itens.moedas*ITENS.moedas.valor +
+    b.itens.titulos*ITENS.titulos.valor +
+    b.itens.acoes*ITENS.acoes.valor;
+    });
+
+    document.getElementById("dinheiroTotal").innerText=totalDin.toLocaleString()+" $";
+    document.getElementById("pesosTotal").innerText=totalPesos.toLocaleString("pt-PT")+" pesos";
+    document.getElementById("ouroTotal").innerText=totalItens;
+    document.getElementById("valorOuro").innerText=totalValor.toLocaleString()+" $";
+    document.getElementById("patrimonio").innerText=(totalDin+totalValor).toLocaleString()+" $";
+    if(document.getElementById("vendaBanco")?.options.length) atualizarBancoVendaSelecionado();
+}
+
+function atualizarBarra(id,tid,valor,limite){
+    const p=Math.min((valor/limite)*100,100);
+    document.getElementById(id).style.width=p+"%";
+    document.getElementById(tid).innerText=Math.floor(p)+"%";
+}
+
+function limparTudo(){
+    if(!confirm("Tem a certeza que quer limpar todos os bancos?")) return;
+    dados=BANCOS.map(()=>({
+    dinheiro:0,
+    pesos:0,
+    itens:{barras:0,ruby:0,moedas:0,titulos:0,acoes:0}
+}));
+    salvar(); atualizar();
+}
+
+function salvar(){ ranchStorage.setItem("patrimonio",JSON.stringify(dados)); }
+function salvarTransporte(){
+    ranchStorage.setItem("transporte", JSON.stringify(transporte));
+}
+
+function selecionarTransporte(tipo){
+    transporte.modo = tipo;
+    salvarTransporte();
+    renderTransporte();
+}
+
+atualizar();
+
+
+let dividas = JSON.parse(ranchStorage.getItem("dividas_lista")) || [];
+
+function renderTransporte(){
+    const painel = document.getElementById("painelTransporte");
+    if(!painel) return;
+
+    painel.innerHTML = "";
+
+    if(transporte.modo === "carroca"){
+        renderCarrocas(painel);
+    } else {
+        renderBarco(painel);
+    }
+}
+
+function renderDividas(){
+    const lista = document.getElementById("listaDividas");
+    lista.innerHTML = "";
+    let total = 0;
+
+    dividas.forEach((d,i)=>{
+    total += d.valor;
+    lista.innerHTML += `
+    <div>
+        <strong>${escapeHtml(d.nome)}</strong> (${escapeHtml(d.correio || "Sem correio")}): 
+        ${d.valor.toLocaleString()} $
+        <button class="remove" onclick="removerDivida(${i})">×</button>
+    </div>`;
+});
+
+
+    document.getElementById("dividaTotal").innerText =
+        total.toLocaleString() + " $";
+
+    ranchStorage.setItem("dividas_lista", JSON.stringify(dividas));
+}
+
+function addDivida(){
+    const nome = dividaNome.value.trim();
+    const correio = dividaCorreio.value.trim();
+    const valor = Number(dividaValorInput.value) || 0;
+    if(!nome || !correio || !valor) return;
+
+    dividas.push({ nome, correio, valor });
+
+    dividaNome.value = '';
+    dividaCorreio.value = '';
+    dividaValorInput.value = '';
+
+    renderDividas();
+}
+
+
+function removerDivida(i){
+    dividas.splice(i,1);
+    renderDividas();
+}
+
+renderDividas();
+
+// Histórico separado das vendas de peixe: não altera os gráficos nem os totais de vendas.
+let movimentosBancos = JSON.parse(ranchStorage.getItem("movimentos_bancos_lista") || "[]");
+if(!Array.isArray(movimentosBancos)) movimentosBancos = [];
+
+
+let graficoBancos = null;
+let periodoBancos = ranchStorage.getItem("bancos_periodo_ativo") || "dia";
+function mostrarGraficoBancos(tipo = periodoBancos){
+    periodoBancos = tipo;
+    ranchStorage.setItem("bancos_periodo_ativo", tipo);
+    const banco = document.getElementById("resumoBancoFiltro").value;
+    const moeda = document.getElementById("resumoBancoMoeda").value;
+    const agora = new Date();
+    const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+    const inicioSemana = new Date(hoje); inicioSemana.setDate(hoje.getDate() - 6);
+    const inicio = tipo === "dia" ? hoje : tipo === "semana" ? inicioSemana : tipo === "mes" ? new Date(agora.getFullYear(), agora.getMonth(), 1) : tipo === "ano" ? new Date(agora.getFullYear(), 0, 1) : null;
+    const grupos = new Map();
+    let depositos = 0, levantamentos = 0;
+    for(const m of movimentosBancos){
+        if(m.moeda !== moeda || (banco && m.banco !== banco)) continue;
+        const d = new Date(m.data), v = Number(m.valor);
+        if(!Number.isFinite(d.getTime()) || !Number.isFinite(v) || v <= 0 || (inicio && (d < inicio || d > agora))) continue;
+        if(m.tipo !== "deposito" && m.tipo !== "levantamento") continue;
+        const chave = tipo === "dia" ? new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()).getTime() : (tipo === "ano" || tipo === "total") ? new Date(d.getFullYear(),d.getMonth(),1).getTime() : new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+        if(!grupos.has(chave)) grupos.set(chave, [0,0]);
+        if(m.tipo === "deposito"){ depositos += v; grupos.get(chave)[0] += v; }
+        else { levantamentos += v; grupos.get(chave)[1] += v; }
+    }
+    const fmt = v => v.toLocaleString("pt-PT") + (moeda === "pesos" ? " pesos" : " $");
+    document.getElementById("tituloResumoBancos").textContent = "RESUMO BANCÁRIO — " + ({dia:"HOJE",semana:"ÚLTIMOS 7 DIAS",mes:"MÊS",ano:"ANO",total:"TOTAL"}[tipo] || "TOTAL");
+    document.getElementById("resumoDepositos").textContent = fmt(depositos);
+    document.getElementById("resumoLevantamentos").textContent = fmt(levantamentos);
+    document.getElementById("resumoLiquido").textContent = fmt(depositos - levantamentos);
+    if(typeof Chart === "undefined") return;
+    const chaves = [...grupos.keys()].sort((a,b)=>a-b);
+    const labels = chaves.map(k => { const d = new Date(k); return tipo === "dia" ? d.toLocaleTimeString("pt-PT", {hour:"2-digit",minute:"2-digit"}) : (tipo === "ano" || tipo === "total") ? d.toLocaleDateString("pt-PT",{month:"short",year:"numeric"}) : d.toLocaleDateString("pt-PT"); });
+    if(graficoBancos) graficoBancos.destroy();
+    graficoBancos = new Chart(document.getElementById("graficoBancos"), {type:"bar",data:{labels,datasets:[{label:"Depósitos",data:chaves.map(k=>grupos.get(k)[0]),backgroundColor:"#00a844"},{label:"Levantamentos",data:chaves.map(k=>grupos.get(k)[1]),backgroundColor:"#9b0000"}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#eaeaea"}}},scales:{x:{ticks:{color:"#ccc"}},y:{beginAtZero:true,ticks:{color:"#ccc"},title:{display:true,text:moeda === "pesos" ? "Pesos" : "Dólares ($)",color:"#ccc"}}}}});
+}
+
+function iniciarBancosVendas(){
+    const seletor = document.getElementById("vendaBanco");
+    seletor.innerHTML = BANCOS.map((b,i) => `<option value="${i}">${escapeHtml(b.nome)}</option>`).join("");
+    document.getElementById("resumoBancoFiltro").innerHTML = '<option value="">Todos os bancos</option>' + BANCOS.map(b => `<option value="${escapeHtml(b.nome)}">${escapeHtml(b.nome)}</option>`).join("");
+    seletor.addEventListener("change", atualizarBancoVendaSelecionado);
+    document.getElementById("vendaMoeda").addEventListener("change", atualizarBancoVendaSelecionado);
+    atualizarBancoVendaSelecionado();
+    renderMovimentosBancos();
+}
+
+function atualizarBancoVendaSelecionado(){
+    const i = Number(document.getElementById("vendaBanco").value);
+    const moeda = document.getElementById("vendaMoeda");
+    const anterior = moeda.value;
+    moeda.innerHTML = `<option value="dinheiro">Dólares ($)</option>` +
+        (BANCOS_PESOS.has(BANCOS[i].nome) ? `<option value="pesos">Pesos</option>` : "");
+    if([...moeda.options].some(o => o.value === anterior)) moeda.value = anterior;
+    const tipo = moeda.value;
+    const valor = Number(dados[i][tipo]) || 0;
+    const unidade = tipo === "pesos" ? "pesos" : "$";
+    document.getElementById("vendaBancoSaldo").textContent =
+        `Saldo em ${BANCOS[i].nome}: ${valor.toLocaleString("pt-PT")} ${unidade} / ${BANCOS[i].limite.toLocaleString("pt-PT")} ${unidade}`;
+    // Barras de progresso independentes para dólares e pesos no banco selecionado.
+    const limite = BANCOS[i].limite;
+    const atualizarProgresso = (tipo, textoId, barraId, percentId, unidade) => {
+        const saldo = Number(dados[i][tipo]) || 0;
+        const percentagem = limite > 0 ? Math.min(100, Math.max(0, saldo / limite * 100)) : 0;
+        document.getElementById(textoId).textContent =
+            `${unidade}: ${saldo.toLocaleString("pt-PT")} / ${limite.toLocaleString("pt-PT")}`;
+        document.getElementById(barraId).style.width = percentagem + "%";
+        document.getElementById(percentId).textContent = Math.floor(percentagem) + "%";
+    };
+    atualizarProgresso("dinheiro", "vendaTextoDolares", "vendaBarraDolares", "vendaPercentDolares", "Dólares ($)");
+    const aceitaPesos = BANCOS_PESOS.has(BANCOS[i].nome);
+    document.getElementById("vendaProgressoPesos").style.display = aceitaPesos ? "block" : "none";
+    if(aceitaPesos) atualizarProgresso("pesos", "vendaTextoPesos", "vendaBarraPesos", "vendaPercentPesos", "Pesos mexicanos");
+}
+
+function movimentarBancoVenda(tipo){
+    const i = Number(document.getElementById("vendaBanco").value);
+    const moeda = document.getElementById("vendaMoeda").value;
+    const input = document.getElementById("vendaBancoValor");
+    const valor = Number(input.value);
+    if(!Number.isFinite(valor) || valor <= 0){ alert("Introduza um valor válido superior a zero."); return; }
+    const atual = Number(dados[i][moeda]) || 0;
+    const limite = BANCOS[i].limite;
+    if(tipo === "deposito" && atual + valor > limite){
+        alert(`O depósito ultrapassa o limite de ${limite.toLocaleString("pt-PT")} deste banco.`); return;
+    }
+    if(tipo === "levantamento" && valor > atual){
+        alert("Saldo insuficiente para este levantamento."); return;
+    }
+    dados[i][moeda] = tipo === "deposito" ? atual + valor : atual - valor;
+    movimentosBancos.unshift({ banco:BANCOS[i].nome, moeda, tipo, valor, data:new Date().toISOString() });
+    ranchStorage.setItem("movimentos_bancos_lista", JSON.stringify(movimentosBancos));
+    input.value = "";
+    salvar();
+    atualizar();
+    renderMovimentosBancos();
+}
+
+function renderMovimentosBancos(){
+    const lista = document.getElementById("listaMovimentosBancos");
+    if(!lista) return;
+    mostrarGraficoBancos();
+    lista.innerHTML = `<div style="color:#e5c06a; margin-bottom:6px;"><strong>Histórico de Depósitos e Levantamentos</strong></div>`;
+    if(!movimentosBancos.length){
+        lista.insertAdjacentHTML("beforeend", `<div style="color:#999;">Sem movimentos registados.</div>`);
+        return;
+    }
+    movimentosBancos.forEach((m,i) => {
+        const linha = document.createElement("div");
+        linha.style.cssText = "padding:5px; border-bottom:1px solid #333;";
+        const cor = m.tipo === "deposito" ? "#00c853" : "#ff7777";
+        const acao = m.tipo === "deposito" ? "Depósito" : "Levantamento";
+        const unidade = m.moeda === "pesos" ? "pesos" : "$";
+        const data = new Date(m.data);
+        linha.textContent = `${acao} — ${m.banco} — ${Number(m.valor).toLocaleString("pt-PT")} ${unidade} — ${Number.isNaN(data.getTime()) ? "" : data.toLocaleString("pt-PT")}`;
+        linha.style.color = cor;
+        lista.appendChild(linha);
+    });
+}
+
+let peixes = JSON.parse(ranchStorage.getItem("peixe_lista")) || [];
+let transporte = JSON.parse(ranchStorage.getItem("transporte")) || {
+    modo: "carroca",
+    carrocas: [],
+    barcos: []
+};
+// 🔧 MIGRAÇÃO DE DADOS ANTIGOS
+if(!transporte.carrocas) transporte.carrocas = [];
+if(!transporte.barcos) transporte.barcos = [];
+
+// remover estrutura antiga de barco único (se existir)
+if(transporte.barco){
+    delete transporte.barco;
+    salvarTransporte();
+}
+
+const PERIODO_ATIVO_KEY = "peixe_periodo_ativo";
+let graficoPeixe = null;
+
+function renderCarrocas(painel){
+
+    painel.innerHTML += `
+        <div style="margin-bottom:6px;">
+            <button class="add" onclick="adicionarCarroca()">+ Carroça</button>
+        </div>
+    `;
+
+    transporte.carrocas.forEach((c, i) => {
+        painel.innerHTML += `
+        <div style="border:1px solid #333; padding:6px; margin-bottom:6px;">
+            <input type="text"value="${escapeHtml(c.nome)}"onchange="renomearCarroca(${i}, this.value)"
+			style="width:140px; background:#111; color:#fff; border:1px solid #444;">
+            <button class="remove" onclick="removerCarroca(${i})">×</button><br>
+
+            Capacidade:
+            <input type="number" value="${c.capacidade}"
+            onchange="alterarCapacidadeCarroca(${i}, this.value)"
+            style="width:70px;">
+
+            ${renderItensTransporte("carroca", i)}
+			${renderBarraOcupacao(
+    calcularOcupacao(c.itens),
+    c.capacidade
+)}
+        </div>`;
+    });
+}
+
+function adicionarCarroca(){
+    if(transporte.carrocas.length >= 10) return;
+    transporte.carrocas.push({
+    nome: "Carroça " + (transporte.carrocas.length + 1),
+    capacidade: 1000,
+    itens: criarItensVazios()
+});
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+function adicionarBarco(){
+    transporte.barcos.push({
+        nome: "Barco " + (transporte.barcos.length + 1),
+        capacidade: 2500,
+        itens: criarItensVazios()
+    });
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+function removerBarco(i){
+    transporte.barcos.splice(i,1);
+    salvarTransporte();
+    renderTransporte();
+}
+
+function removerCarroca(i){
+    transporte.carrocas.splice(i,1);
+    salvarTransporte();
+    renderTransporte();
+}
+
+function alterarCapacidadeCarroca(i, valor){
+    transporte.carrocas[i].capacidade = Number(valor) || 0;
+    salvarTransporte();
+}
+
+function renomearCarroca(i, nome){
+    transporte.carrocas[i].nome = nome || ("Carroça " + (i+1));
+    salvarTransporte();
+}
+
+function renderBarco(painel){
+
+    painel.innerHTML += `
+        <div style="margin-bottom:6px;">
+            <button class="add" onclick="adicionarBarco()">+ Barco</button>
+        </div>
+    `;
+
+    transporte.barcos.forEach((b, i) => {
+        painel.innerHTML += `
+        <div style="border:1px solid #333; padding:6px; margin-bottom:6px;">
+            
+            <input type="text"
+            value="${escapeHtml(b.nome)}"
+            onchange="renomearBarco(${i}, this.value)"
+            style="width:160px; background:#111; color:#fff; border:1px solid #444;">
+
+            <button class="remove" onclick="removerBarco(${i})">×</button><br>
+
+            Capacidade Máx: ${b.capacidade}
+
+            ${renderItensTransporte("barco", i)}
+
+            ${renderBarraOcupacao(
+                calcularOcupacao(b.itens),
+                b.capacidade
+            )}
+        </div>`;
+    });
+}
+
+function renomearBarco(i, nome){
+    transporte.barcos[i].nome = nome || ("Barco " + (i+1));
+    salvarTransporte();
+}
+
+function criarItensVazios(){
+    return {
+        comida: 0,
+        armasLegais: 0,
+        armasIlegais: 0,
+        peixe: 0,
+        outros: {}   // ✅ objeto para múltiplos “outros”
+    };
+}
+
+function calcularOcupacao(itens){
+    let total = 0;
+
+    Object.entries(itens).forEach(([k,v])=>{
+        if(k === "outros"){
+            total += Object.values(v).reduce((a,b)=>a+b,0);
+        } else {
+            total += v;
+        }
+    });
+
+    return total;
+}
+
+function renderBarraOcupacao(usado, capacidade){
+    const percent = capacidade > 0
+        ? Math.min((usado / capacidade) * 100, 100)
+        : 0;
+
+    return `
+    <div class="progress-container" style="margin-top:6px;">
+        <div class="progress" style="width:${percent}%"></div>
+        <div class="progress-text">
+            ${usado} / ${capacidade}
+        </div>
+    </div>`;
+}
+
+function renderItensTransporte(tipo,index){
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    let html = `<div style="margin-top:6px;">`;
+    ["comida","armasLegais","armasIlegais","peixe"].forEach(nome=>{
+        html += `<div style="margin-bottom:4px;">${escapeHtml(nome)}: 
+            <input type="number" min="0" value="${alvo.itens[nome]}" 
+            style="width:70px;" onchange="definirItemTransporte('${tipo}',${index},${escapeHtml(JSON.stringify(nome))},this.value)">
+        </div>`;
+    });
+
+    html += `<div style="margin-top:4px; font-weight:bold;">Outros:</div>`;
+    Object.entries(alvo.itens.outros).forEach(([nome,valor])=>{
+        html += `<div style="margin-bottom:4px;">
+            <input type="text" value="${escapeHtml(nome)}" style="width:100px;" 
+                onchange="renomearOutro('${tipo}',${index},${escapeHtml(JSON.stringify(nome))},this.value)">
+            :
+            <input type="number" min="0" value="${valor}" style="width:70px;" 
+                onchange="definirOutro('${tipo}',${index},${escapeHtml(JSON.stringify(nome))},this.value)">
+            <button onclick="removerOutro('${tipo}',${index},${escapeHtml(JSON.stringify(nome))})">×</button>
+        </div>`;
+    });
+
+    html += `<button onclick="adicionarOutro('${tipo}',${index})">+ Novo Outro</button>`;
+    html += `</div>`;
+    return html;
+}
+
+function adicionarOutro(tipo,index){
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    // Gera nome temporário único
+    let nomeNovo = "Item "+(Object.keys(alvo.itens.outros).length+1);
+    while(alvo.itens.outros[nomeNovo]) nomeNovo += "_1"; // garante nome único
+    alvo.itens.outros[nomeNovo] = 0; // cria quantidade inicial 0
+    salvarTransporte();
+    renderTransporte();
+    // Foca no input de quantidade do novo item para facilitar
+    setTimeout(()=>{
+        const inputs = document.querySelectorAll(`#painelTransporte input[type="number"]`);
+        inputs[inputs.length-1].focus();
+    },50);
+}
+
+function definirOutro(tipo,index,nome,valor){
+    valor = Math.max(Number(valor)||0,0);
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    const totalSemItem = calcularOcupacao({...alvo.itens,outros:{...alvo.itens.outros,[nome]:0}});
+    if(totalSemItem + valor > alvo.capacidade) valor = Math.max(alvo.capacidade - totalSemItem,0);
+    alvo.itens.outros[nome] = valor;
+    salvarTransporte();
+    renderTransporte();
+}
+
+function renomearOutro(tipo,index,nomeAntigo,nomeNovo){
+    nomeNovo = nomeNovo.trim();
+    if(!nomeNovo || nomeNovo===nomeAntigo) return;
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    const valor = alvo.itens.outros[nomeAntigo];
+    delete alvo.itens.outros[nomeAntigo];
+    alvo.itens.outros[nomeNovo] = valor;
+    salvarTransporte();
+    renderTransporte();
+}
+
+function removerOutro(tipo,index,nome){
+    const alvo = tipo==="barco"?transporte.barcos[index]:transporte.carrocas[index];
+    delete alvo.itens.outros[nome];
+    salvarTransporte();
+    renderTransporte();
+}
+
+function definirItemTransporte(tipo, index, item, valor){
+    valor = Math.max(Number(valor) || 0, 0);
+
+    const alvo = tipo === "barco"
+        ? transporte.barcos[index]
+        : transporte.carrocas[index];
+
+    // calcular total sem este item
+    const totalSemItem = Object.entries(alvo.itens)
+        .filter(([k]) => k !== item)
+        .reduce((s, [,v]) => s + v, 0);
+
+    // respeitar capacidade
+    if(totalSemItem + valor > alvo.capacidade){
+        valor = Math.max(alvo.capacidade - totalSemItem, 0);
+    }
+
+    alvo.itens[item] = valor;
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+function alterarItemTransporte(tipo, index, item, delta){
+
+let alvo, capacidade;
+
+if(tipo === "barco"){
+    alvo = transporte.barcos[index].itens;
+    capacidade = transporte.barcos[index].capacidade;
+} else {
+    alvo = transporte.carrocas[index].itens;
+    capacidade = transporte.carrocas[index].capacidade;
+}
+
+    const totalAtual = Object.values(alvo).reduce((a,b)=>a+b,0);
+
+    if(delta > 0 && totalAtual >= capacidade) return;
+
+    alvo[item] = Math.max((alvo[item] || 0) + delta, 0);
+
+    salvarTransporte();
+    renderTransporte();
+}
+
+// Registos anteriores à escolha de moeda continuam em dólares.
+function moedaPeixe(p){ return p.moeda === "pesos" ? "pesos" : "dolar"; }
+function moedaResumoPeixe(){ return document.getElementById("peixeMoedaResumo").value; }
+function formatarPeixe(valor, moeda){ return Number(valor).toLocaleString("pt-PT") + (moeda === "pesos" ? " pesos" : " $"); }
+function vendasPeixeDaMoeda(){ return peixes.filter(p => moedaPeixe(p) === moedaResumoPeixe()); }
+function atualizarVistaPeixe(){
+    atualizarTotaisPeixe();
+    mostrarGrafico(ranchStorage.getItem(PERIODO_ATIVO_KEY) || "dia");
+}
+
+function renderPeixe(){
+    const lista = document.getElementById("listaPeixe");
+    lista.innerHTML = "";
+    peixes.forEach((p,i)=>{
+        lista.innerHTML += `
+        <div>
+            <strong>${escapeHtml(p.nome)}</strong> (${p.quantidade}x)
+            <small style="color:#aaa;">
+			${new Date(p.data).toLocaleDateString("pt-PT")}
+			</small>
+            ${formatarPeixe(p.valor, moedaPeixe(p))}
+            <button class="remove" onclick="removerPeixe(${i})">×</button>
+        </div>`;
+    });
+
+    ranchStorage.setItem("peixe_lista", JSON.stringify(peixes));
+	atualizarTotaisPeixe();
+	const periodoAtual =
+    ranchStorage.getItem(PERIODO_ATIVO_KEY) || "dia";
+
+    mostrarGrafico(periodoAtual);
+}
+
+function addPeixe(){
+    const nome = peixeNome.value.trim();
+    const quantidade = Number(peixeQuantidade.value) || 0;
+    const valorUnitario = Number(peixeValorInput.value) || 0;
+    const dataInput = document.getElementById("peixeData").value;
+    const moeda = document.getElementById("peixeMoeda").value;
+
+    if(!nome || !quantidade || !valorUnitario) return;
+
+    // Se não escolher data, usa hoje
+    const data = dataInput
+        ? new Date(dataInput).toISOString()
+        : new Date().toISOString();
+
+    peixes.push({
+        nome,
+        quantidade,
+        valorUnitario,
+        valor: quantidade * valorUnitario,
+        moeda,
+        data
+    });
+
+    peixeNome.value = '';
+    peixeQuantidade.value = '';
+    peixeValorInput.value = '';
+    document.getElementById("peixeData").value = '';
+
+    renderPeixe();
+}
+
+function removerPeixe(i){
+    peixes.splice(i,1);
+    renderPeixe();
+}
+
+function agruparPorDia(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const chave = d.toLocaleDateString("pt-PT");
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function agruparPorSemana(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const ano = d.getFullYear();
+        const inicioAno = new Date(ano, 0, 1);
+        const dias = Math.floor((d - inicioAno) / 86400000);
+        const semana = Math.ceil((dias + inicioAno.getDay() + 1) / 7);
+        const chave = `Semana ${semana} / ${ano}`;
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function agruparPorMes(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const mes = d.toLocaleString("pt-PT", { month: "long" });
+        const ano = d.getFullYear();
+        const chave = `${mes} ${ano}`;
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function agruparPorAno(){
+    const mapa = {};
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const ano = d.getFullYear();
+        const chave = ano.toString();
+        mapa[chave] = (mapa[chave] || 0) + p.valor;
+    });
+    return mapa;
+}
+
+function calcularTotalPorTipo(tipo){
+    let total = 0;
+    const hoje = new Date();
+
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+
+        if(tipo === "dia"){
+            if(d.toLocaleDateString("pt-PT") === hoje.toLocaleDateString("pt-PT")){
+                total += p.valor;
+            }
+        }
+
+        if(tipo === "semana"){
+            const diffDias = (hoje - d) / 86400000;
+            if(diffDias <= 7){
+                total += p.valor;
+            }
+        }
+
+        if(tipo === "mes"){
+            if(d.getMonth() === hoje.getMonth() &&
+               d.getFullYear() === hoje.getFullYear()){
+                total += p.valor;
+            }
+        }
+		
+		if(tipo === "ano"){
+            if(d.getFullYear() === hoje.getFullYear()){
+                total += p.valor;
+    }
+}
+    });
+
+    return total;
+}
+
+function mostrarGrafico(tipo){
+    ranchStorage.setItem(PERIODO_ATIVO_KEY, tipo);
+    let dadosAgrupados;
+    let label;
+    let totalPeriodo = 0;
+
+    const titulo = document.getElementById("tituloPeixe");
+    const totalEl = document.getElementById("peixeTotal");
+
+    // limpar cores anteriores
+    titulo.className = "";
+    totalEl.className = "";
+
+    if(tipo === "total"){
+    dadosAgrupados = agruparPorMes(); // gráfico mensal faz mais sentido
+    label = "Total Geral";
+
+    totalPeriodo = vendasPeixeDaMoeda().reduce((soma, p) => soma + p.valor, 0);
+
+    titulo.innerText = "TOTAL GERAL";
+    titulo.classList.add("peixe-total");
+    totalEl.classList.add("peixe-total");
+}
+
+    else if(tipo === "dia"){
+    dadosAgrupados = agruparPorDia();
+    label = "Vendas Diárias ($)";
+    totalPeriodo = calcularTotalPorTipo("dia");
+
+    titulo.innerText = "HOJE";
+    titulo.classList.add("peixe-dia");
+    totalEl.classList.add("peixe-dia");
+}
+    else if(tipo === "semana"){
+        dadosAgrupados = agruparPorSemana();
+        label = "Vendas Semanais ($)";
+        totalPeriodo = calcularTotalPorTipo("semana");
+
+        titulo.innerText = "SEMANA";
+        titulo.classList.add("peixe-semana");
+        totalEl.classList.add("peixe-semana");
+    }
+	
+	else if(tipo === "ano"){
+        dadosAgrupados = agruparPorAno();
+        label = "Vendas Anuais ($)";
+        totalPeriodo = calcularTotalPorTipo("ano");
+
+        titulo.innerText = "ANO";
+        titulo.classList.add("peixe-total");
+        totalEl.classList.add("peixe-total");
+}
+	
+    else{
+        dadosAgrupados = agruparPorMes();
+        label = "Vendas Mensais ($)";
+        totalPeriodo = calcularTotalPorTipo("mes");
+
+        titulo.innerText = "MÊS";
+        titulo.classList.add("peixe-mes");
+        totalEl.classList.add("peixe-mes");
+    }
+
+    const moeda = moedaResumoPeixe();
+    label = label.replace("($)", moeda === "pesos" ? "(pesos)" : "($)");
+    if(!label.includes("pesos") && moeda === "pesos") label += " (pesos)";
+    totalEl.innerText = formatarPeixe(totalPeriodo, moeda);
+
+    const labels = Object.keys(dadosAgrupados);
+    const valores = Object.values(dadosAgrupados);
+
+    const containerGrafico = document.getElementById("graficoPeixeContainer");
+    containerGrafico.style.width = tipo === "dia" ? "40%" : "100%";
+    containerGrafico.style.height = tipo === "dia" ? "96px" : "240px";
+
+    if(typeof Chart === "undefined") return;
+    const ctx = document.getElementById("graficoPeixe").getContext("2d");
+
+    if(graficoPeixe){
+        graficoPeixe.destroy();
+    }
+
+    graficoPeixe = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: label,
+                data: valores,
+                backgroundColor: '#9b0000'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: "#eaeaea" } }
+            },
+            scales: {
+                x: { ticks: { color: "#ccc" } },
+                y: { ticks: { color: "#ccc" } }
+            }
+        }
+    });
+}
+
+function atualizarTotaisPeixe(){
+    const hoje = new Date();
+    let totalHoje = 0;
+    let totalSemana = 0;
+    let totalMes = 0;
+
+    vendasPeixeDaMoeda().forEach(p => {
+        const d = new Date(p.data);
+        const diffDias = (hoje - d) / 86400000;
+
+        // Hoje
+        if(d.toLocaleDateString("pt-PT") === hoje.toLocaleDateString("pt-PT")){
+            totalHoje += p.valor;
+        }
+
+        // Últimos 7 dias
+        if(diffDias <= 7){
+            totalSemana += p.valor;
+        }
+
+        // Mês atual
+        if(d.getMonth() === hoje.getMonth() &&
+           d.getFullYear() === hoje.getFullYear()){
+            totalMes += p.valor;
+        }
+    });
+
+    document.getElementById("peixeHoje").innerText =
+        formatarPeixe(totalHoje, moedaResumoPeixe());
+
+    document.getElementById("peixeSemana").innerText =
+        formatarPeixe(totalSemana, moedaResumoPeixe());
+
+    document.getElementById("peixeMes").innerText =
+        formatarPeixe(totalMes, moedaResumoPeixe());
+}
+
+iniciarBancosVendas();
+renderPeixe();
+    const periodoGuardado =
+    ranchStorage.getItem(PERIODO_ATIVO_KEY) || "dia";
+
+    mostrarGrafico(periodoGuardado);
+	renderTransporte();
+
+</script>
+
+<script>
+const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keysRanch=['patrimonio','transporte','dividas_lista','movimentos_bancos_lista','peixe_lista','bancos_periodo_ativo','peixe_periodo_ativo'];
+let ranchData={}, ranchUser=null, ranchClient=null, revision=null, dirty=false, busy=false, ready=false, timer=null, conflict=false;
+const elR=id=>document.getElementById(id);
+const statusR=t=>elR('cloudStatus').textContent=t;
+const cacheKey=()=> 'ranch_cloud_pending_'+ranchUser.id;
+function readLocal(k){try{return localStorage.getItem(k)}catch{return null}}
+function writeLocal(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+function pending(){return writeLocal(cacheKey(),JSON.stringify({data:ranchData,revision,dirty}));}
+const ranchStorage={getItem:k=>ranchData[k]??null,setItem(k,v){v=String(v);if(ranchData[k]===v)return;ranchData[k]=v;if(ready){dirty=true;const ok=pending();statusR(ok?'Alterações guardadas localmente; a sincronizar…':'Alterações em memória; a sincronizar…');clearTimeout(timer);timer=setTimeout(saveR,500);}}};
+function validateR(obj){if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Formato inválido');const out={};for(const k of keysRanch){if(obj[k]==null)continue;if(typeof obj[k]!=='string')throw Error('Formato inválido: '+k);if(k.endsWith('_ativo')){if(!['dia','semana','mes','ano','total'].includes(obj[k]))throw Error('Período inválido');}else{const v=JSON.parse(obj[k]);if(k==='transporte'?(!v||typeof v!=='object'||Array.isArray(v)):!Array.isArray(v))throw Error('Dados inválidos: '+k);}out[k]=obj[k];}return out;}
+async function saveR(){if(!ready||busy||conflict)return false;if(!dirty)return true;busy=true;const snapshot=JSON.stringify(ranchData);const next=new Date(Math.max(Date.now(),revision?Date.parse(revision)+1:0)).toISOString();statusR('A guardar na nuvem…');try{let q;if(revision===null){q=ranchClient.from('patrimonio').insert({user_id:ranchUser.id,dados:JSON.parse(snapshot),atualizado_em:next}).select('atualizado_em');}else{q=ranchClient.from('patrimonio').update({dados:JSON.parse(snapshot),atualizado_em:next}).eq('user_id',ranchUser.id).eq('atualizado_em',revision).select('atualizado_em');}const {data,error}=await q;if(error){if(error.code==='23505')conflict=true;throw error;}if(!data?.length){conflict=true;throw Error('Outro dispositivo alterou os dados.');}revision=data[0].atualizado_em;dirty=JSON.stringify(ranchData)!==snapshot;pending();statusR(dirty?'A sincronizar…':'Dados sincronizados • '+new Date().toLocaleTimeString('pt-PT'));return !dirty;}catch(e){statusR(conflict?'Conflito: exporta uma cópia antes de atualizar da nuvem.':'Não foi possível guardar: '+e.message+' — tenta novamente.');return false;}finally{busy=false;if(dirty&&!conflict&&JSON.stringify(ranchData)!==snapshot){clearTimeout(timer);timer=setTimeout(saveR,500);}}}
+async function openR(user){ranchUser=user;const {data,error}=await ranchClient.from('patrimonio').select('dados,atualizado_em').eq('user_id',user.id).maybeSingle();if(error)throw error;revision=data?.atualizado_em??null;ranchData=validateR(data?.dados??{});let cached;try{cached=JSON.parse(readLocal(cacheKey())||'null')}catch{}if(cached?.dirty){if(cached.revision===revision){ranchData=validateR(cached.data);dirty=true;}else{if(!confirm('Existem alterações locais não sincronizadas e uma versão diferente na nuvem. OK: abrir a versão local em conflito para exportar. Cancelar: não abrir.'))throw Error('Abertura cancelada.');ranchData=validateR(cached.data);dirty=true;conflict=true;}}else if(!data){const old={};for(const k of keysRanch){const v=readLocal(k);if(v!==null)old[k]=v;}if(Object.keys(old).length&&confirm('Importar os dados da versão antiga encontrados neste navegador?')){ranchData=validateR(old);dirty=true;}}
+elR('ranchApp').hidden=false;const script=document.createElement('script');script.textContent=elR('originalApp').textContent;document.body.appendChild(script);ready=true;elR('cloudLogin').hidden=true;elR('cloudBar').hidden=false;statusR(conflict?'Conflito: exporta uma cópia antes de atualizar.':dirty?'A sincronizar…':'Dados carregados da nuvem');if(dirty&&!conflict){pending();saveR();}}
+async function initR(){try{if(!window.supabase)throw Error('Biblioteca Supabase indisponível. Verifica a internet.');ranchClient=supabase.createClient('https://qkcvaooztotrbjbjbmmi.supabase.co','sb_publishable_vSW9mmrf2PSokNPfZISOyg_bGvKQESs');const {data,error}=await ranchClient.auth.getSession();if(error)throw error;if(data.session)await openR(data.session.user);else elR('loginStatus').textContent='Introduz as credenciais criadas no Supabase.';}catch(e){elR('loginStatus').textContent=e.message;}}
+elR('loginForm').onsubmit=async e=>{e.preventDefault();if(!ranchClient||ready)return;const b=e.target.querySelector('button');b.disabled=true;try{elR('loginStatus').textContent='A iniciar sessão…';const {data,error}=await ranchClient.auth.signInWithPassword({email:elR('cloudEmail').value,password:elR('cloudPassword').value});elR('cloudPassword').value='';if(error)throw error;await openR(data.user);}catch(e){elR('loginStatus').textContent=e.message;}finally{b.disabled=false;}};
+elR('cloudSave').onclick=saveR;
+elR('cloudRefresh').onclick=async()=>{if(busy)return;if(dirty&&!confirm('Descartar alterações locais não sincronizadas e carregar a nuvem? Exporta uma cópia primeiro.'))return;dirty=false;pending();location.reload();};
+elR('cloudLogout').onclick=async()=>{if(busy)return;if(dirty&&!(await saveR())&&!confirm('Existem alterações não sincronizadas. Terminar sessão mesmo assim?'))return;const {error}=await ranchClient.auth.signOut();if(error){statusR(error.message);return;}location.reload();};
+elR('cloudExport').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({versao:1,dados:ranchData},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='The-Ranch-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+elR('cloudImport').onclick=()=>elR('cloudFile').click();elR('cloudFile').onchange=async e=>{try{if(busy||conflict)throw Error('Resolve a sincronização primeiro.');const f=e.target.files[0];if(!f)return;const obj=JSON.parse(await f.text());const imported=validateR(obj.dados??obj);if(!confirm('Substituir todos os dados atuais pela cópia importada?'))return;ranchData=imported;dirty=true;pending();if(await saveR())location.reload();else statusR('Importação pendente. Guarda novamente e atualiza da nuvem.');}catch(e){alert(e.message)}finally{e.target.value='';}};
+window.addEventListener('online',()=>{if(dirty)saveR()});window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});initR();
+</script>
+</body>
+</html>
